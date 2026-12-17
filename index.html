@@ -316,6 +316,62 @@
       <div id="debtsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
+    <!-- Shopping / Supplies Section -->
+    <section id="section-supplies" class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-slate-900">المستلزمات والمقاضي</h2>
+          <p class="text-xs text-slate-500">اكتب السعر جنب كل غرض وقت الشراء وحدّد ما تم شراؤه، وتتزامن تلقائياً بين أجهزتك</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="openAddSupplyBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>إضافة غرض</span>
+          </button>
+          <button
+            id="logSuppliesExpenseBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-bold transition"
+          >
+            <span>ترحيل المشتريات للمصاريف</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Supplies Summary Mini Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-3">
+          <span class="text-[11px] font-bold text-emerald-700">إجمالي ما تم شراؤه</span>
+          <p class="text-base font-extrabold text-emerald-700 mt-0.5"><span id="suppliesCheckedTotalVal">0</span> <span class="text-xs font-bold">ر.س</span></p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-3">
+          <span class="text-[11px] font-bold text-slate-500">عدد الأغراض المشتراة</span>
+          <p class="text-base font-extrabold text-slate-900 mt-0.5"><span id="suppliesCheckedCountVal">0</span> <span class="text-xs font-bold text-slate-400">/ <span id="suppliesTotalCountVal">0</span></span></p>
+        </div>
+        <div class="col-span-2 sm:col-span-1 rounded-xl bg-amber-50 border border-amber-100 p-3 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold text-amber-700">إعادة تحديد</span>
+            <p class="text-[10px] text-amber-600 font-semibold">للشهر القادم</p>
+          </div>
+          <button id="uncheckAllSuppliesBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 text-amber-700 hover:bg-amber-100 text-[11px] font-bold transition">
+            تصفير ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- Supplies Category Filter Tabs -->
+      <div id="suppliesFilterTabs" class="flex flex-wrap items-center gap-2 mb-4"></div>
+
+      <!-- Supplies List Container -->
+      <div id="suppliesList" class="space-y-4"></div>
+    </section>
+
     <!-- Transactions History Section -->
     <section id="section-history" class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 scroll-mt-24">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
@@ -358,48 +414,40 @@
       </div>
 
       <div id="transactionsEmptyState" class="hidden py-10 text-center">
-        <p class="text-sm font-bold text-slate-500">لا توجد عمليات مطابقة للعرض</p>
-        <p class="text-xs text-slate-400 mt-1">سجّل مصروفاً جديداً أو غيّر خيار البحث والتصفية</p>
+        <p class="text-sm font-bold text-slate-500">لا توجد عمليات مطابقة للبحث أو الفلتر</p>
+        <p class="text-xs text-slate-400 mt-1">سجّل مصروفك الأول ليظهر هنا</p>
+      </div>
+
+      <div class="mt-4 pt-4 border-t border-slate-100 flex justify-end">
+        <button id="resetAllBtn" type="button" class="text-xs font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition">
+          مسح جميع البيانات والبدء من الصفر
+        </button>
       </div>
     </section>
-
-    <!-- Footer Reset Section -->
-    <footer class="pt-4 pb-6 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200/80 text-xs text-slate-500">
-      <p>يتم حفظ جميع بياناتك محلياً في متصفحك فقط ولا تُرسل إلى أي جهة خارجية.</p>
-      <button
-        id="resetAllBtn"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold transition"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-        </svg>
-        <span>مسح البيانات التجريبية / بدء من جديد</span>
-      </button>
-    </footer>
   </main>
 
-  <!-- Mobile Bottom Navigation Bar (App-like) -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 pt-2 pb-safe shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
-    <div class="grid grid-cols-5 items-center text-center">
-      <a href="#section-summary" class="flex flex-col items-center gap-0.5 text-emerald-600 py-1">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200/80 md:hidden pb-safe">
+    <div class="grid grid-cols-5 items-center h-16 px-2">
+      <a href="#section-summary" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-emerald-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
         <span class="text-[10px] font-bold">الملخص</span>
       </a>
-      <a href="#section-debts" class="flex flex-col items-center gap-0.5 text-slate-500 hover:text-emerald-600 py-1">
+      <a href="#section-debts" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-emerald-600">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg>
         <span class="text-[10px] font-bold">الديون</span>
       </a>
-      <button id="mobileQuickAddBtn" type="button" class="flex items-center justify-center -mt-6 mx-auto w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-lg shadow-emerald-600/30 active:scale-95 transition" aria-label="إضافة مصروف سريع">
+      <button id="mobileQuickAddBtn" type="button" class="flex items-center justify-center -mt-6 mx-auto w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/30 active:scale-95 transition">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
       </button>
-      <a href="#section-history" class="flex flex-col items-center gap-0.5 text-slate-500 hover:text-emerald-600 py-1">
+      <a href="#section-supplies" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-emerald-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+        <span class="text-[10px] font-bold">المستلزمات</span>
+      </a>
+      <a href="#section-history" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-emerald-600">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>
         <span class="text-[10px] font-bold">السجل</span>
       </a>
-      <button id="mobileInstallHintBtn" type="button" class="flex flex-col items-center gap-0.5 text-slate-500 hover:text-emerald-600 py-1">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
-        <span class="text-[10px] font-bold">تثبيت</span>
-      </button>
     </div>
   </nav>
 
@@ -407,20 +455,21 @@
   <div id="expenseModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/50 modal-backdrop p-0 sm:p-4">
     <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display text-lg font-extrabold text-slate-900">تسجيل مصروف / سحب كاش</h3>
+        <h3 id="expenseModalTitle" class="font-display text-lg font-extrabold text-slate-900">تسجيل مصروف / سحب كاش</h3>
         <button data-close="expenseModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <form id="expenseForm" class="space-y-4">
+        <input id="expEditId" type="hidden" />
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">المبلغ (ر.س) *</label>
           <input id="expAmount" type="number" min="0.01" step="0.01" required placeholder="مثال: 150" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">طريقة الدفع *</label>
-            <select id="expMethod" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none">
+            <label class="block text-xs font-bold text-slate-600 mb-1">طريقة الدفع</label>
+            <select id="expMethod" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold bg-white outline-none">
               <option value="بطاقة مدى">بطاقة مدى</option>
               <option value="سحب صراف (كاش)">سحب صراف (كاش)</option>
               <option value="تحويل بنكي">تحويل بنكي</option>
@@ -428,13 +477,13 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">الفئة *</label>
-            <select id="expCategory" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none">
-              <option value="سداد ديون">سداد ديون</option>
+            <label class="block text-xs font-bold text-slate-600 mb-1">الفئة</label>
+            <select id="expCategory" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold bg-white outline-none">
               <option value="مقاضي">مقاضي</option>
               <option value="مطاعم وكافيهات">مطاعم وكافيهات</option>
               <option value="بنزين ومواصلات">بنزين ومواصلات</option>
               <option value="فواتير وسكن">فواتير وسكن</option>
+              <option value="سداد ديون">سداد ديون</option>
               <option value="مصاريف شخصية">مصاريف شخصية</option>
               <option value="أخرى">أخرى</option>
             </select>
@@ -446,12 +495,50 @@
             <input id="expDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظة سريعة (اختياري)</label>
-            <input id="expNote" type="text" placeholder="مثال: سحب من صراف الراجحي" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظة (اختياري)</label>
+            <input id="expNote" type="text" placeholder="مثال: مقاضي الأسبوع" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
           </div>
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
-          حفظ العملية وتحديث الحسابات
+        <button id="expenseSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+          حفظ المصروف
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Supply Item -->
+  <div id="addSupplyModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/50 modal-backdrop p-0 sm:p-4">
+    <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg font-extrabold text-slate-900">إضافة غرض جديد للمستلزمات</h3>
+        <button data-close="addSupplyModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="addSupplyForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">اسم الغرض *</label>
+          <input id="supplyNameInput" type="text" required placeholder="مثال: عسل مانوكا / زيت جوز الهند" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">القسم *</label>
+            <select id="supplyCategoryInput" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold bg-white outline-none">
+              <option value="بروتينات">بروتينات</option>
+              <option value="كارب">كارب</option>
+              <option value="دهون">دهون</option>
+              <option value="فواكة">فواكة</option>
+              <option value="خضار">خضار</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">السعر (اختياري)</label>
+            <input id="supplyPriceInput" type="number" min="0" step="0.01" placeholder="0" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+          إضافة إلى قائمة المستلزمات
         </button>
       </form>
     </div>
@@ -461,12 +548,13 @@
   <div id="incomeModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/50 modal-backdrop p-0 sm:p-4">
     <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display text-lg font-extrabold text-slate-900">إضافة دخل جديد</h3>
+        <h3 id="incomeModalTitle" class="font-display text-lg font-extrabold text-slate-900">إضافة دخل جديد</h3>
         <button data-close="incomeModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <form id="incomeForm" class="space-y-4">
+        <input id="incEditId" type="hidden" />
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">المبلغ (ر.س) *</label>
           <input id="incAmount" type="number" min="0.01" step="0.01" required placeholder="مثال: 1000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
@@ -481,7 +569,7 @@
             <input id="incNote" type="text" placeholder="مثال: عمل إضافي / مكافأة" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
           </div>
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+        <button id="incomeSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
           إضافة الدخل
         </button>
       </form>
@@ -492,12 +580,13 @@
   <div id="debtModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/50 modal-backdrop p-0 sm:p-4">
     <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display text-lg font-extrabold text-slate-900">إضافة دين جديد</h3>
+        <h3 id="debtModalTitle" class="font-display text-lg font-extrabold text-slate-900">إضافة دين جديد</h3>
         <button data-close="debtModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <form id="debtForm" class="space-y-4">
+        <input id="debtEditId" type="hidden" />
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">اسم الدين *</label>
           <input id="debtName" type="text" required placeholder="مثال: قرض شخصي / تابي / تمارا" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-slate-500/30 focus:border-slate-700 outline-none" />
@@ -516,7 +605,7 @@
           <label class="block text-xs font-bold text-slate-600 mb-1">القسط الشهري (ر.س) *</label>
           <input id="debtMonthly" type="number" min="1" step="0.01" required placeholder="1000" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-slate-500/30 focus:border-slate-700 outline-none" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+        <button id="debtSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
           إضافة إلى خطة السداد
         </button>
       </form>
@@ -635,6 +724,47 @@
         { name: 'أخرى', color: '#64748b', defaultLimit: 400 }
       ];
 
+      const SUPPLY_CATEGORIES = ['بروتينات', 'كارب', 'دهون', 'فواكة', 'خضار', 'أخرى'];
+
+      function createDefaultSupplies() {
+        const items = [
+          // بروتينات
+          ['بروتينات', 'صدور دجاج'], ['بروتينات', 'لحم مفروم قليل الدسم'], ['بروتينات', 'سلمون'],
+          ['بروتينات', 'بيض'], ['بروتينات', 'زبادي يوناني'], ['بروتينات', 'حليب بروتين'],
+          ['بروتينات', 'كفير'], ['بروتينات', 'تركي'], ['بروتينات', 'حلومي'],
+          ['بروتينات', 'جبن قودا ماعز'], ['بروتينات', 'جبن بارميزان'],
+          // كارب
+          ['كارب', 'رز'], ['كارب', 'مكرونة'], ['كارب', 'شوفان'],
+          ['كارب', 'دقيق الأولى رحى أو بر / دقيق لوز'], ['كارب', 'بطاطس'], ['كارب', 'بطاطا حلوة'],
+          ['كارب', 'خبز تورتيلا الدانوب'], ['كارب', 'ساوردو'], ['كارب', 'شباتا'],
+          // دهون
+          ['دهون', 'زيت زيتون'], ['دهون', 'أفوكادو'], ['دهون', 'لوز'],
+          ['دهون', 'قرع (بذور/مكسرات)'], ['دهون', 'زبدة لوز'], ['دهون', 'زبدة فول سوداني'],
+          // فواكة
+          ['فواكة', 'توت أزرق مجمد'], ['فواكة', 'فراولة مجمدة'], ['فواكة', 'كيوي'],
+          ['فواكة', 'كمثرى'], ['فواكة', 'برتقال'], ['فواكة', 'ليمون'],
+          ['فواكة', 'أفوكادو (فواكة)'], ['فواكة', 'موز'],
+          // خضار
+          ['خضار', 'خيار'], ['خضار', 'جزر'], ['خضار', 'كوسة'], ['خضار', 'بطاطس (خضار)'],
+          ['خضار', 'بطاطا حلوة (خضار)'], ['خضار', 'بنجر'], ['خضار', 'قرع'],
+          ['خضار', 'خس'], ['خضار', 'جرجير'], ['خضار', 'كزبرة'], ['خضار', 'بقدونس'],
+          ['خضار', 'رجلة'], ['خضار', 'شبت'],
+          // أخرى
+          ['أخرى', 'دبس رمان'], ['أخرى', 'بار بروتين'], ['أخرى', 'دارك تشوكلت'],
+          ['أخرى', 'دايجستف لايت'], ['أخرى', 'بسكوت جوز الهند وشوكولاتة وبكتيريا نافعة (أرض الطبيعة)'],
+          ['أخرى', 'بن قهوة'], ['أخرى', 'ملح'], ['أخرى', 'عجوة']
+        ];
+        return items.map((pair, idx) => ({
+          id: 'sup_' + (idx + 1),
+          category: pair[0],
+          name: pair[1],
+          price: '',
+          checked: false
+        }));
+      }
+
+      let currentSupplyFilter = 'الكل';
+
       function getTodayISO() {
         const d = new Date();
         const offset = d.getTimezoneOffset();
@@ -649,6 +779,7 @@
           baseIncome: 8000,
           transactions: [],
           debts: [],
+          supplies: createDefaultSupplies(),
           budgetLimits: limits
         };
       }
@@ -780,7 +911,113 @@
         renderChart();
         renderCategoryBudgets();
         renderDebts();
+        renderSupplies();
         renderTransactions();
+      }
+
+      function renderSupplies() {
+        if (!Array.isArray(state.supplies)) {
+          state.supplies = createDefaultSupplies();
+        }
+        const tabsEl = document.getElementById('suppliesFilterTabs');
+        const listEl = document.getElementById('suppliesList');
+        if (!tabsEl || !listEl) return;
+
+        const checkedItems = state.supplies.filter(s => s.checked);
+        const checkedTotal = checkedItems.reduce((sum, s) => sum + (Number(s.price) || 0), 0);
+        document.getElementById('suppliesCheckedTotalVal').textContent = formatSAR(checkedTotal);
+        document.getElementById('suppliesCheckedCountVal').textContent = checkedItems.length;
+        document.getElementById('suppliesTotalCountVal').textContent = state.supplies.length;
+
+        const allTabs = ['الكل', ...SUPPLY_CATEGORIES];
+        tabsEl.innerHTML = allTabs.map(tab => {
+          const active = currentSupplyFilter === tab;
+          return `<button type="button" data-supply-tab="${tab}" class="px-3 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${tab}</button>`;
+        }).join('');
+
+        tabsEl.querySelectorAll('[data-supply-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentSupplyFilter = btn.getAttribute('data-supply-tab');
+            renderSupplies();
+          });
+        });
+
+        const catsToShow = currentSupplyFilter === 'الكل' ? SUPPLY_CATEGORIES : [currentSupplyFilter];
+        listEl.innerHTML = '';
+
+        catsToShow.forEach(cat => {
+          const items = state.supplies.filter(s => s.category === cat);
+          if (items.length === 0) return;
+          const catSum = items.filter(s => s.checked).reduce((a, b) => a + (Number(b.price) || 0), 0);
+
+          const group = document.createElement('div');
+          group.className = 'rounded-2xl border border-slate-200/80 overflow-hidden';
+          group.innerHTML = `
+            <div class="bg-slate-50 px-4 py-2.5 flex items-center justify-between border-b border-slate-200/80">
+              <span class="font-display font-bold text-sm text-slate-800">${cat} <span class="text-xs font-semibold text-slate-400">(${items.length})</span></span>
+              <span class="text-xs font-bold text-emerald-700">${formatSAR(catSum)} ر.س</span>
+            </div>
+            <div class="divide-y divide-slate-100 bg-white">
+              ${items.map(item => `
+                <div class="px-3 py-2.5 flex items-center justify-between gap-2 ${item.checked ? 'bg-emerald-50/40' : ''}">
+                  <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+                    <input type="checkbox" data-supply-check="${item.id}" ${item.checked ? 'checked' : ''} class="w-4 h-4 accent-emerald-600 rounded shrink-0" />
+                    <span class="text-xs sm:text-sm font-semibold ${item.checked ? 'text-emerald-800 line-through' : 'text-slate-800'} truncate">${escapeHtml(item.name)}</span>
+                  </label>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      value="${item.price !== undefined && item.price !== '' ? item.price : ''}"
+                      data-supply-price="${item.id}"
+                      placeholder="المبلغ"
+                      class="w-20 text-center text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none"
+                    />
+                    <span class="text-[10px] font-bold text-slate-400">ر.س</span>
+                    <button type="button" data-supply-del="${item.id}" class="p-1 rounded-lg text-slate-300 hover:text-rose-600 transition" title="حذف الغرض">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          listEl.appendChild(group);
+        });
+
+        listEl.querySelectorAll('[data-supply-check]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const id = e.target.getAttribute('data-supply-check');
+            const item = state.supplies.find(s => s.id === id);
+            if (!item) return;
+            item.checked = e.target.checked;
+            saveState();
+            renderSupplies();
+          });
+        });
+
+        listEl.querySelectorAll('[data-supply-price]').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            const id = e.target.getAttribute('data-supply-price');
+            const item = state.supplies.find(s => s.id === id);
+            if (!item) return;
+            item.price = e.target.value;
+            if (Number(item.price) > 0) item.checked = true;
+            saveState();
+            renderSupplies();
+          });
+        });
+
+        listEl.querySelectorAll('[data-supply-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-supply-del');
+            state.supplies = state.supplies.filter(s => s.id !== id);
+            saveState();
+            renderSupplies();
+            showToast('تم حذف الغرض من القائمة');
+          });
+        });
       }
 
       function loadState() {
@@ -793,6 +1030,7 @@
             baseIncome: typeof parsed.baseIncome === 'number' ? parsed.baseIncome : def.baseIncome,
             transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
             debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+            supplies: Array.isArray(parsed.supplies) && parsed.supplies.length > 0 ? parsed.supplies : createDefaultSupplies(),
             budgetLimits: Object.assign({}, def.budgetLimits, parsed.budgetLimits || {})
           };
         } catch (err) {
@@ -870,6 +1108,7 @@
               baseIncome: typeof data.baseIncome === 'number' ? data.baseIncome : def.baseIncome,
               transactions: Array.isArray(data.transactions) ? data.transactions : [],
               debts: Array.isArray(data.debts) ? data.debts : [],
+              supplies: Array.isArray(data.supplies) && data.supplies.length > 0 ? data.supplies : createDefaultSupplies(),
               budgetLimits: Object.assign({}, def.budgetLimits, data.budgetLimits || {})
             };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1084,34 +1323,51 @@
                   <h3 class="font-display font-bold text-slate-900">${escapeHtml(d.name)}</h3>
                   <p class="text-xs text-slate-500 mt-0.5">القسط الشهري: <strong class="text-slate-700">${formatSAR(monthly)} ر.س</strong></p>
                 </div>
-                <button data-delete-debt="${d.id}" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition" title="حذف الدين">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-              </div>
-
-              <div class="mt-3">
-                <div class="flex justify-between text-xs font-bold mb-1">
-                  <span class="text-emerald-700">تم سداد ${formatSAR(paid)} ر.س (${pct}%)</span>
-                  <span class="text-rose-700">المتبقي ${formatSAR(remaining)} ر.س</span>
-                </div>
-                <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
-                  <div class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:${pct}%"></div>
+                <div class="flex items-center gap-1">
+                  <button data-edit-debt="${d.id}" class="text-slate-400 hover:text-emerald-600 p-1 rounded-lg transition" title="تعديل الدين">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
+                  </button>
+                  <button data-delete-debt="${d.id}" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition" title="حذف الدين">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
                 </div>
               </div>
+
+              <div class="mt-3 flex items-center justify-between text-xs font-bold">
+                <span class="text-emerald-700">المدفوع: ${formatSAR(paid)} ر.س (${pct}%)</span>
+                <span class="text-rose-600">المتبقي: ${formatSAR(remaining)} ر.س</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden mt-1.5">
+                <div class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1.5">
+                ${remaining === 0 ? 'مبروك! تم سداد هذا الدين بالكامل.' : `متبقي تقريباً <strong>${monthsLeft} شهر</strong> لإغلاق الدين`}
+              </p>
             </div>
 
-            <div class="flex items-center justify-between pt-2 border-t border-slate-200/70">
-              <span class="text-xs font-bold ${remaining === 0 ? 'text-emerald-600' : 'text-slate-600'}">
-                ${remaining === 0 ? 'مُسدّد بالكامل 🎉' : `متبقي تقريباً: ${monthsLeft} شهر`}
-              </span>
-              ${remaining > 0 ? `
-                <button data-pay-debt="${d.id}" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                  سداد دفعة
-                </button>
-              ` : ''}
-            </div>
+            ${remaining > 0 ? `
+              <button data-pay-debt="${d.id}" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold transition">
+                سداد دفعة من الدين
+              </button>
+            ` : ''}
           `;
           list.appendChild(card);
+        });
+
+        list.querySelectorAll('[data-edit-debt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-edit-debt');
+            const debt = state.debts.find(d => d.id === id);
+            if (!debt) return;
+            document.getElementById('debtEditId').value = debt.id;
+            document.getElementById('debtName').value = debt.name;
+            document.getElementById('debtTotal').value = debt.total;
+            document.getElementById('debtPaid').value = debt.paid;
+            document.getElementById('debtMonthly').value = debt.monthly;
+            document.getElementById('debtModalTitle').textContent = 'تعديل بيانات الدين';
+            document.getElementById('debtSubmitBtn').textContent = 'حفظ التعديلات';
+            openModal('debtModal');
+          });
         });
 
         list.querySelectorAll('[data-delete-debt]').forEach(btn => {
@@ -1182,14 +1438,48 @@
               ${isIncome ? '+' : '-'}${formatSAR(t.amount)} ر.س
             </td>
             <td class="py-3 px-2 text-center">
-              <button data-delete-tx="${t.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="حذف العملية">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-                </svg>
-              </button>
+              <div class="inline-flex items-center gap-1">
+                <button data-edit-tx="${t.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition" title="تعديل العملية">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                  </svg>
+                </button>
+                <button data-delete-tx="${t.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="حذف العملية">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                  </svg>
+                </button>
+              </div>
             </td>
           `;
           tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('[data-edit-tx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-edit-tx');
+            const tx = state.transactions.find(t => t.id === id);
+            if (!tx) return;
+            if (tx.type === 'income') {
+              document.getElementById('incEditId').value = tx.id;
+              document.getElementById('incAmount').value = tx.amount;
+              document.getElementById('incDate').value = tx.date || getTodayISO();
+              document.getElementById('incNote').value = tx.note || '';
+              document.getElementById('incomeModalTitle').textContent = 'تعديل الدخل الإضافي';
+              document.getElementById('incomeSubmitBtn').textContent = 'حفظ التعديلات';
+              openModal('incomeModal');
+            } else {
+              document.getElementById('expEditId').value = tx.id;
+              document.getElementById('expAmount').value = tx.amount;
+              document.getElementById('expMethod').value = tx.method || 'بطاقة مدى';
+              document.getElementById('expCategory').value = tx.category || 'أخرى';
+              document.getElementById('expDate').value = tx.date || getTodayISO();
+              document.getElementById('expNote').value = tx.note || '';
+              document.getElementById('expenseModalTitle').textContent = 'تعديل المصروف';
+              document.getElementById('expenseSubmitBtn').textContent = 'حفظ التعديلات';
+              openModal('expenseModal');
+            }
+          });
         });
 
         tbody.querySelectorAll('[data-delete-tx]').forEach(btn => {
@@ -1289,6 +1579,19 @@
 
       // Event Listeners
       document.getElementById('openExpenseBtn').addEventListener('click', () => {
+        document.getElementById('expenseForm').reset();
+        document.getElementById('expEditId').value = '';
+        document.getElementById('expenseModalTitle').textContent = 'تسجيل مصروف / سحب كاش';
+        document.getElementById('expenseSubmitBtn').textContent = 'حفظ المصروف';
+        document.getElementById('expDate').value = getTodayISO();
+        openModal('expenseModal');
+      });
+
+      document.getElementById('mobileQuickAddBtn').addEventListener('click', () => {
+        document.getElementById('expenseForm').reset();
+        document.getElementById('expEditId').value = '';
+        document.getElementById('expenseModalTitle').textContent = 'تسجيل مصروف / سحب كاش';
+        document.getElementById('expenseSubmitBtn').textContent = 'حفظ المصروف';
         document.getElementById('expDate').value = getTodayISO();
         openModal('expenseModal');
       });
@@ -1298,22 +1601,76 @@
         openModal('expenseModal');
       });
 
-      document.getElementById('mobileInstallHintBtn').addEventListener('click', async () => {
-        if (deferredInstallPrompt) {
-          deferredInstallPrompt.prompt();
-          await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
-        } else {
-          showToast('لتثبيته كتطبيق: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية»', 'warning');
+      document.getElementById('openAddSupplyBtn').addEventListener('click', () => {
+        openModal('addSupplyModal');
+      });
+
+      document.getElementById('addSupplyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('supplyNameInput').value.trim();
+        const category = document.getElementById('supplyCategoryInput').value;
+        const price = document.getElementById('supplyPriceInput').value;
+        if (!name) return;
+        if (!Array.isArray(state.supplies)) state.supplies = createDefaultSupplies();
+        state.supplies.push({
+          id: 'sup_' + Date.now(),
+          category,
+          name,
+          price: price || '',
+          checked: Number(price) > 0
+        });
+        saveState();
+        e.target.reset();
+        closeModal('addSupplyModal');
+        renderSupplies();
+        showToast(`تمت إضافة "${name}" إلى قسم ${category}`);
+      });
+
+      document.getElementById('uncheckAllSuppliesBtn').addEventListener('click', () => {
+        if (!Array.isArray(state.supplies)) return;
+        state.supplies.forEach(s => { s.checked = false; });
+        saveState();
+        renderSupplies();
+        showToast('تم تصفير علامات الشراء لبداية جديدة');
+      });
+
+      document.getElementById('logSuppliesExpenseBtn').addEventListener('click', () => {
+        if (!Array.isArray(state.supplies)) return;
+        const checkedItems = state.supplies.filter(s => s.checked && Number(s.price) > 0);
+        const total = checkedItems.reduce((sum, s) => sum + Number(s.price), 0);
+        if (total <= 0) {
+          showToast('أدخل مبلغاً لغرض واحد على الأقل أولاً', 'warning');
+          return;
         }
+        state.transactions.push({
+          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: 'expense',
+          amount: total,
+          method: 'بطاقة مدى',
+          category: 'مقاضي',
+          date: getTodayISO(),
+          note: `مقاضي ومستلزمات (${checkedItems.length} غرض)`,
+          createdAt: Date.now()
+        });
+        saveState();
+        renderAll();
+        showToast(`تم ترحيل ${formatSAR(total)} ر.س إلى المصاريف تحت فئة "مقاضي"`);
       });
 
       document.getElementById('openIncomeBtn').addEventListener('click', () => {
+        document.getElementById('incomeForm').reset();
+        document.getElementById('incEditId').value = '';
+        document.getElementById('incomeModalTitle').textContent = 'إضافة دخل جديد';
+        document.getElementById('incomeSubmitBtn').textContent = 'إضافة الدخل';
         document.getElementById('incDate').value = getTodayISO();
         openModal('incomeModal');
       });
 
       document.getElementById('openDebtBtn').addEventListener('click', () => {
+        document.getElementById('debtForm').reset();
+        document.getElementById('debtEditId').value = '';
+        document.getElementById('debtModalTitle').textContent = 'إضافة دين جديد';
+        document.getElementById('debtSubmitBtn').textContent = 'إضافة إلى خطة السداد';
         openModal('debtModal');
       });
 
@@ -1398,75 +1755,114 @@
       // Submit Expense Form
       document.getElementById('expenseForm').addEventListener('submit', (e) => {
         e.preventDefault();
+        const editId = document.getElementById('expEditId').value;
         const amount = Number(document.getElementById('expAmount').value);
         if (!amount || amount <= 0) return;
 
-        state.transactions.push({
-          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          type: 'expense',
-          amount,
-          method: document.getElementById('expMethod').value,
-          category: document.getElementById('expCategory').value,
-          date: document.getElementById('expDate').value || getTodayISO(),
-          note: document.getElementById('expNote').value.trim(),
-          createdAt: Date.now()
-        });
+        if (editId) {
+          const tx = state.transactions.find(t => t.id === editId);
+          if (tx) {
+            tx.amount = amount;
+            tx.method = document.getElementById('expMethod').value;
+            tx.category = document.getElementById('expCategory').value;
+            tx.date = document.getElementById('expDate').value || getTodayISO();
+            tx.note = document.getElementById('expNote').value.trim();
+          }
+          showToast(`تم تعديل المصروف إلى ${formatSAR(amount)} ر.س`);
+        } else {
+          state.transactions.push({
+            id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            type: 'expense',
+            amount,
+            method: document.getElementById('expMethod').value,
+            category: document.getElementById('expCategory').value,
+            date: document.getElementById('expDate').value || getTodayISO(),
+            note: document.getElementById('expNote').value.trim(),
+            createdAt: Date.now()
+          });
+          showToast(`تم تسجيل ${formatSAR(amount)} ر.س وتحديث الإجمالي`);
+        }
 
         saveState();
         e.target.reset();
+        document.getElementById('expEditId').value = '';
         document.getElementById('expDate').value = getTodayISO();
         closeModal('expenseModal');
         renderAll();
-        showToast(`تم تسجيل ${formatSAR(amount)} ر.س وتحديث الإجمالي`);
       });
 
       // Submit Income Form
       document.getElementById('incomeForm').addEventListener('submit', (e) => {
         e.preventDefault();
+        const editId = document.getElementById('incEditId').value;
         const amount = Number(document.getElementById('incAmount').value);
         if (!amount || amount <= 0) return;
 
-        state.transactions.push({
-          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          type: 'income',
-          amount,
-          method: 'إيداع / دخل',
-          category: 'دخل إضافي',
-          date: document.getElementById('incDate').value || getTodayISO(),
-          note: document.getElementById('incNote').value.trim(),
-          createdAt: Date.now()
-        });
+        if (editId) {
+          const tx = state.transactions.find(t => t.id === editId);
+          if (tx) {
+            tx.amount = amount;
+            tx.date = document.getElementById('incDate').value || getTodayISO();
+            tx.note = document.getElementById('incNote').value.trim();
+          }
+          showToast(`تم تعديل الدخل إلى ${formatSAR(amount)} ر.س`);
+        } else {
+          state.transactions.push({
+            id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            type: 'income',
+            amount,
+            method: 'إيداع / دخل',
+            category: 'دخل إضافي',
+            date: document.getElementById('incDate').value || getTodayISO(),
+            note: document.getElementById('incNote').value.trim(),
+            createdAt: Date.now()
+          });
+          showToast(`تمت إضافة دخل بمبلغ ${formatSAR(amount)} ر.س`);
+        }
 
         saveState();
         e.target.reset();
+        document.getElementById('incEditId').value = '';
         document.getElementById('incDate').value = getTodayISO();
         closeModal('incomeModal');
         renderAll();
-        showToast(`تمت إضافة دخل بمبلغ ${formatSAR(amount)} ر.س`);
       });
 
       // Submit Debt Form
       document.getElementById('debtForm').addEventListener('submit', (e) => {
         e.preventDefault();
+        const editId = document.getElementById('debtEditId').value;
         const name = document.getElementById('debtName').value.trim();
         const total = Number(document.getElementById('debtTotal').value);
         const paid = Math.max(0, Number(document.getElementById('debtPaid').value) || 0);
         const monthly = Number(document.getElementById('debtMonthly').value);
         if (!name || total <= 0 || monthly <= 0) return;
 
-        state.debts.push({
-          id: 'debt_' + Date.now(),
-          name,
-          total,
-          paid: Math.min(paid, total),
-          monthly
-        });
+        if (editId) {
+          const debt = state.debts.find(d => d.id === editId);
+          if (debt) {
+            debt.name = name;
+            debt.total = total;
+            debt.paid = Math.min(paid, total);
+            debt.monthly = monthly;
+          }
+          showToast(`تم تعديل بيانات الدين "${name}"`);
+        } else {
+          state.debts.push({
+            id: 'debt_' + Date.now(),
+            name,
+            total,
+            paid: Math.min(paid, total),
+            monthly
+          });
+          showToast(`تمت إضافة "${name}" إلى قائمة الديون`);
+        }
 
         saveState();
         e.target.reset();
+        document.getElementById('debtEditId').value = '';
         closeModal('debtModal');
         renderDebts();
-        showToast(`تمت إضافة "${name}" إلى قائمة الديون`);
       });
 
       // Submit Pay Debt Form
