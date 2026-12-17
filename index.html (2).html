@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مدير مصاريفي</title>
+
+  <!-- Mobile App / PWA Meta Tags -->
+  <meta name="theme-color" content="#059669" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مدير مصاريفي" />
+  <meta name="application-name" content="مدير مصاريفي" />
+  <link id="dynamicManifest" rel="manifest" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" />
+  <link id="appFavicon" rel="icon" type="image/svg+xml" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Tajawal & Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js for Doughnut Chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Tailwind Theme Extension -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'Cairo', 'sans-serif'],
+            display: ['Cairo', 'Tajawal', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f4f7f6;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .pb-safe {
+      padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+    }
+    .font-display {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-14">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-4 left-4 right-4 z-50 flex flex-col items-center gap-2 pointer-events-none sm:left-auto sm:right-6 sm:items-end"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 sm:px-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <!-- Brand Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">مدير مصاريفي</h1>
+            <p class="text-xs text-slate-500">تتبع فوري لكل ريال وسداد الديون • محفوظ محلياً على جهازك</p>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="openExpenseBtn"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm shadow-emerald-600/25 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>تسجيل مصروف / سحب كاش</span>
+          </button>
+
+          <button
+            id="openIncomeBtn"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-800 text-sm font-bold transition"
+          >
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19.5v-15m0 0l-6.75 6.75M12 4.5l6.75 6.75" />
+            </svg>
+            <span>+ إضافة دخل</span>
+          </button>
+
+          <button
+            id="exportCsvBtn"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-sm font-bold transition"
+            title="تصدير ملف CSV متوافق مع إكسل وقوقل شيت"
+          >
+            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>تصدير CSV</span>
+          </button>
+
+          <button
+            id="backupJsonBtn"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-sm font-bold transition"
+            title="حفظ نسخة احتياطية كاملة بصيغة JSON"
+          >
+            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+            </svg>
+            <span>نسخ JSON</span>
+          </button>
+
+          <label
+            for="restoreJsonInput"
+            class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-sm font-bold transition"
+            title="استعادة بيانات من ملف JSON"
+          >
+            <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+            <span>استعادة JSON</span>
+            <input id="restoreJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:px-6 space-y-6">
+    <!-- Top KPI Cards -->
+    <section id="section-summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 scroll-mt-24">
+      <!-- Base Income Card (Inline Editable) -->
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-500">الدخل الشهري الثابت</span>
+          <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-1.5">
+          <input
+            id="baseIncomeInput"
+            type="number"
+            min="0"
+            step="100"
+            class="w-32 text-2xl font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none transition"
+            value="8000"
+          />
+          <span class="text-xs font-bold text-slate-500">ر.س</span>
+        </div>
+        <p id="extraIncomeNote" class="text-[11px] text-slate-400 font-semibold mt-2">عدّل الرقم مباشرة أو أضف دخل إضافي</p>
+      </div>
+
+      <!-- Total Expenses Card -->
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-500">إجمالي المصاريف</span>
+          <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+            </svg>
+          </div>
+        </div>
+        <div class="text-2xl font-extrabold text-slate-900">
+          <span id="totalExpensesVal">0</span> <span class="text-xs font-bold text-slate-500">ر.س</span>
+        </div>
+        <p id="expenseCountNote" class="text-[11px] text-slate-400 font-semibold mt-2">0 عملية مصروف مسجلة</p>
+      </div>
+
+      <!-- Cash / ATM Withdrawals Card -->
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-amber-100">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-amber-700">سحوبات الصراف (الكاش)</span>
+          <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+            </svg>
+          </div>
+        </div>
+        <div class="text-2xl font-extrabold text-amber-700">
+          <span id="cashWithdrawalsVal">0</span> <span class="text-xs font-bold text-amber-600">ر.س</span>
+        </div>
+        <p id="cashPercentNote" class="text-[11px] text-amber-600/80 font-semibold mt-2">0% من إجمالي المصاريف</p>
+      </div>
+
+      <!-- Remaining Balance Card -->
+      <div id="remainingCard" class="bg-white rounded-2xl p-5 card-shadow border border-emerald-200 transition-colors">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-600">المتبقي من الميزانية</span>
+          <div id="remainingIconWrap" class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+        <div id="remainingValWrap" class="text-2xl font-extrabold text-emerald-700">
+          <span id="remainingBalanceVal">8,000</span> <span class="text-xs font-bold">ر.س</span>
+        </div>
+        <p id="remainingStatusNote" class="text-[11px] text-emerald-600 font-semibold mt-2">الوضع المالي مستقر</p>
+      </div>
+    </section>
+
+    <!-- Chart & Category Budgets Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Doughnut Chart -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-5 card-shadow border border-slate-100 flex flex-col">
+        <h2 class="font-display text-lg font-extrabold text-slate-900 mb-1">أين تذهب أموالك؟</h2>
+        <p class="text-xs text-slate-500 mb-4">توزيع المصاريف حسب الفئة</p>
+        <div class="relative flex-1 min-h-[260px] flex items-center justify-center">
+          <canvas id="expensesChart"></canvas>
+          <div id="chartEmptyState" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+            <p class="text-sm font-bold text-slate-500">لا توجد مصاريف مسجلة بعد</p>
+            <p class="text-xs text-slate-400 mt-1">سجّل أول مصروف ليظهر الرسم البياني هنا</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Limits -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-5 card-shadow border border-slate-100">
+        <div class="mb-4">
+          <h2 class="font-display text-lg font-extrabold text-slate-900">أسقف الفئات الشهرية</h2>
+          <p class="text-xs text-slate-500">عدّل الحد الشهري لكل فئة مباشرة وسيتم حفظه وتحديث النسب فوراً</p>
+        </div>
+        <div id="categoryBudgetsList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Debt Payoff Plan Section -->
+    <section id="section-debts" class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-slate-900">خطة سداد الديون</h2>
+          <p class="text-xs text-slate-500">أضف قروضك أو أقساط تابي وتمارا وتابع نسبة السداد</p>
+        </div>
+        <button
+          id="openDebtBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-bold transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>إضافة دين جديد</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
+          <span class="text-xs font-bold text-slate-500">إجمالي الديون</span>
+          <p class="text-lg font-extrabold text-slate-900 mt-0.5"><span id="totalDebtVal">0</span> <span class="text-xs font-bold text-slate-500">ر.س</span></p>
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-3.5">
+          <span class="text-xs font-bold text-emerald-700">تم سداده</span>
+          <p class="text-lg font-extrabold text-emerald-700 mt-0.5"><span id="totalDebtPaidVal">0</span> <span class="text-xs font-bold text-emerald-600">ر.س</span></p>
+        </div>
+        <div class="rounded-xl bg-rose-50 border border-rose-100 p-3.5">
+          <span class="text-xs font-bold text-rose-700">المتبقي للسداد</span>
+          <p class="text-lg font-extrabold text-rose-700 mt-0.5"><span id="totalDebtRemainingVal">0</span> <span class="text-xs font-bold text-rose-600">ر.س</span></p>
+        </div>
+      </div>
+
+      <div id="debtsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Transactions History Section -->
+    <section id="section-history" class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-slate-900">سجل العمليات</h2>
+          <p class="text-xs text-slate-500">ابحث أو صفّي حسب طريقة الدفع أو الفئة</p>
+        </div>
+        <div class="w-full md:w-72">
+          <input
+            id="txSearchInput"
+            type="text"
+            placeholder="ابحث بالملاحظة، الفئة، أو المبلغ..."
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none transition"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <button type="button" data-filter="all" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition">الكل</button>
+        <button type="button" data-filter="cash" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">كاش (صراف)</button>
+        <button type="button" data-filter="mada" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">بطاقة مدى</button>
+        <button type="button" data-filter="transfer" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">تحويل بنكي</button>
+        <button type="button" data-filter="debt" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">سداد ديون / أقساط</button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-500">
+              <th class="py-2.5 px-2">التاريخ</th>
+              <th class="py-2.5 px-2">الفئة</th>
+              <th class="py-2.5 px-2">طريقة الدفع</th>
+              <th class="py-2.5 px-2">ملاحظة</th>
+              <th class="py-2.5 px-2">المبلغ</th>
+              <th class="py-2.5 px-2 text-center">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="transactionsBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div id="transactionsEmptyState" class="hidden py-10 text-center">
+        <p class="text-sm font-bold text-slate-500">لا توجد عمليات مطابقة للعرض</p>
+        <p class="text-xs text-slate-400 mt-1">سجّل مصروفاً جديداً أو غيّر خيار البحث والتصفية</p>
+      </div>
+    </section>
+
+    <!-- Footer Reset Section -->
+    <footer class="pt-4 pb-6 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200/80 text-xs text-slate-500">
+      <p>يتم حفظ جميع بياناتك محلياً في متصفحك فقط ولا تُرسل إلى أي جهة خارجية.</p>
+      <button
+        id="resetAllBtn"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+        </svg>
+        <span>مسح البيانات التجريبية / بدء من جديد</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar (App-like) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 pt-2 pb-safe shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+    <div class="grid grid-cols-5 items-center text-center">
+      <a href="#section-summary" class="flex flex-col items-center gap-0.5 text-emerald-600 py-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
+        <span class="text-[10px] font-bold">الملخص</span>
+      </a>
+      <a href="#section-debts" class="flex flex-col items-center gap-0.5 text-slate-500 hover:text-emerald-600 py-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg>
+        <span class="text-[10px] font-bold">الديون</span>
+      </a>
+      <button id="mobileQuickAddBtn" type="button" class="flex items-center justify-center -mt-6 mx-auto w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-lg shadow-emerald-600/30 active:scale-95 transition" aria-label="إضافة مصروف سريع">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+      </button>
+      <a href="#section-history" class="flex flex-col items-center gap-0.5 text-slate-500 hover:text-emerald-600 py-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>
+        <span class="text-[10px] font-bold">السجل</span>
+      </a>
+      <button id="mobileInstallHintBtn" type="button" class="flex flex-col items-center gap-0.5 text-slate-500 hover:text-emerald-600 py-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
+        <span class="text-[10px] font-bold">تثبيت</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: Add Expense / Cash Withdrawal -->
+  <div id="expenseModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/50 modal-backdrop p-0 sm:p-4">
+    <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg font-extrabold text-slate-900">تسجيل مصروف / سحب كاش</h3>
+        <button data-close="expenseModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="expenseForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">المبلغ (ر.س) *</label>
+          <input id="expAmount" type="number" min="0.01" step="0.01" required placeholder="مثال: 150" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">طريقة الدفع *</label>
+            <select id="expMethod" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none">
+              <option value="بطاقة مدى">بطاقة مدى</option>
+              <option value="سحب صراف (كاش)">سحب صراف (كاش)</option>
+              <option value="تحويل بنكي">تحويل بنكي</option>
+              <option value="تابي / تمارا">تابي / تمارا</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">الفئة *</label>
+            <select id="expCategory" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none">
+              <option value="سداد ديون">سداد ديون</option>
+              <option value="مقاضي">مقاضي</option>
+              <option value="مطاعم وكافيهات">مطاعم وكافيهات</option>
+              <option value="بنزين ومواصلات">بنزين ومواصلات</option>
+              <option value="فواتير وسكن">فواتير وسكن</option>
+              <option value="مصاريف شخصية">مصاريف شخصية</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">التاريخ</label>
+            <input id="expDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظة سريعة (اختياري)</label>
+            <input id="expNote" type="text" placeholder="مثال: سحب من صراف الراجحي" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+          حفظ العملية وتحديث الحسابات
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Income -->
+  <div id="incomeModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/50 modal-backdrop p-0 sm:p-4">
+    <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg font-extrabold text-slate-900">إضافة دخل جديد</h3>
+        <button data-close="incomeModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="incomeForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">المبلغ (ر.س) *</label>
+          <input id="incAmount" type="number" min="0.01" step="0.01" required placeholder="مثال: 1000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">التاريخ</label>
+            <input id="incDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المصدر / ملاحظة</label>
+            <input id="incNote" type="text" placeholder="مثال: عمل إضافي / مكافأة" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+          إضافة الدخل
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Debt -->
+  <div id="debtModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/50 modal-backdrop p-0 sm:p-4">
+    <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg font-extrabold text-slate-900">إضافة دين جديد</h3>
+        <button data-close="debtModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="debtForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">اسم الدين *</label>
+          <input id="debtName" type="text" required placeholder="مثال: قرض شخصي / تابي / تمارا" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-slate-500/30 focus:border-slate-700 outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المبلغ الإجمالي (ر.س) *</label>
+            <input id="debtTotal" type="number" min="1" step="0.01" required placeholder="10000" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-slate-500/30 focus:border-slate-700 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المدفوع حالياً (ر.س)</label>
+            <input id="debtPaid" type="number" min="0" step="0.01" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-slate-500/30 focus:border-slate-700 outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">القسط الشهري (ر.س) *</label>
+          <input id="debtMonthly" type="number" min="1" step="0.01" required placeholder="1000" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-slate-500/30 focus:border-slate-700 outline-none" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+          إضافة إلى خطة السداد
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Quick Pay Debt -->
+  <div id="payDebtModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/50 modal-backdrop p-0 sm:p-4">
+    <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg font-extrabold text-slate-900">سداد دفعة للدين</h3>
+        <button data-close="payDebtModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="payDebtTitle" class="text-sm font-bold text-slate-600 mb-3"></p>
+      <form id="payDebtForm" class="space-y-4">
+        <input id="payDebtId" type="hidden" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">مبلغ الدفعة (ر.س) *</label>
+          <input id="payDebtAmount" type="number" min="0.01" step="0.01" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">طريقة السداد</label>
+          <select id="payDebtMethod" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold bg-white outline-none">
+            <option value="تحويل بنكي">تحويل بنكي</option>
+            <option value="بطاقة مدى">بطاقة مدى</option>
+            <option value="سحب صراف (كاش)">سحب صراف (كاش)</option>
+            <option value="تابي / تمارا">تابي / تمارا</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+          تأكيد السداد وتسجيله بالمصاريف
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Reset (No native confirm()) -->
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 modal-backdrop p-4">
+    <div class="w-full max-w-sm bg-white rounded-2xl p-6 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+      </div>
+      <h3 class="font-display text-lg font-extrabold text-slate-900">تأكيد مسح البيانات</h3>
+      <p class="text-sm text-slate-600 mt-1.5">سيتم حذف جميع العمليات والديون وإرجاع الرصيد إلى الصفر لتبدأ من جديد.</p>
+      <div class="flex gap-2 mt-5">
+        <button id="confirmResetYes" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">نعم، ابدأ من جديد</button>
+        <button data-close="resetConfirmModal" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'jm3an_expense_manager_local_v1';
+
+      // Setup Dynamic App Icon & Web App Manifest (Single-File PWA)
+      function setupPWA() {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#059669"/><path d="M44 74c0-11 9-20 20-20h64c11 0 20 9 20 20v44c0 11-9 20-20 20H64c-11 0-20-9-20-20V74z" fill="none" stroke="#fff" stroke-width="10"/><circle cx="128" cy="96" r="10" fill="#fff"/></svg>`;
+        const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const faviconEl = document.getElementById('appFavicon');
+        const appleIconEl = document.getElementById('appleTouchIcon');
+        if (faviconEl) faviconEl.href = iconDataUrl;
+        if (appleIconEl) appleIconEl.href = iconDataUrl;
+
+        const manifest = {
+          name: 'مدير مصاريفي',
+          short_name: 'مصاريفي',
+          description: 'تتبع المصاريف وسحوبات الكاش وسداد الديون محلياً',
+          start_url: '.',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#f4f7f6',
+          theme_color: '#059669',
+          lang: 'ar',
+          dir: 'rtl',
+          icons: [
+            { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+
+        try {
+          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const manifestLink = document.getElementById('dynamicManifest');
+          if (manifestLink) manifestLink.href = manifestUrl;
+        } catch (e) {
+          console.warn('Manifest setup skipped:', e);
+        }
+      }
+
+      let deferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      const CATEGORIES = [
+        { name: 'سداد ديون', color: '#e11d48', defaultLimit: 1500 },
+        { name: 'مقاضي', color: '#059669', defaultLimit: 1200 },
+        { name: 'مطاعم وكافيهات', color: '#f59e0b', defaultLimit: 600 },
+        { name: 'بنزين ومواصلات', color: '#0284c7', defaultLimit: 500 },
+        { name: 'فواتير وسكن', color: '#6366f1', defaultLimit: 1800 },
+        { name: 'مصاريف شخصية', color: '#8b5cf6', defaultLimit: 500 },
+        { name: 'أخرى', color: '#64748b', defaultLimit: 400 }
+      ];
+
+      function getTodayISO() {
+        const d = new Date();
+        const offset = d.getTimezoneOffset();
+        const local = new Date(d.getTime() - offset * 60000);
+        return local.toISOString().split('T')[0];
+      }
+
+      function createDefaultState() {
+        const limits = {};
+        CATEGORIES.forEach(c => { limits[c.name] = c.defaultLimit; });
+        return {
+          baseIncome: 8000,
+          transactions: [],
+          debts: [],
+          budgetLimits: limits
+        };
+      }
+
+      let state = loadState();
+      let currentFilter = 'all';
+      let currentSearch = '';
+      let chartInstance = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          return {
+            baseIncome: typeof parsed.baseIncome === 'number' ? parsed.baseIncome : def.baseIncome,
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+            budgetLimits: Object.assign({}, def.budgetLimits, parsed.budgetLimits || {})
+          };
+        } catch (err) {
+          console.error('Error loading state:', err);
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Error saving state:', err);
+          showToast('تعذّر الحفظ المحلي في المتصفح', 'error');
+        }
+      }
+
+      function formatSAR(num) {
+        const n = Number(num) || 0;
+        return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        const colorCls =
+          type === 'error' ? 'bg-rose-600 text-white' :
+          type === 'warning' ? 'bg-amber-500 text-white' :
+          'bg-slate-900 text-white';
+        el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg transition-all duration-300 ${colorCls}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      }
+
+      // Render everything
+      function renderAll() {
+        renderKPIs();
+        renderChart();
+        renderCategoryBudgets();
+        renderDebts();
+        renderTransactions();
+      }
+
+      function renderKPIs() {
+        const extraIncome = state.transactions
+          .filter(t => t.type === 'income')
+          .reduce((sum, t) => sum + Number(t.amount), 0);
+
+        const totalIncome = Number(state.baseIncome || 0) + extraIncome;
+
+        const expenses = state.transactions.filter(t => t.type === 'expense');
+        const totalExpenses = expenses.reduce((sum, t) => sum + Number(t.amount), 0);
+
+        const cashTotal = expenses
+          .filter(t => t.method === 'سحب صراف (كاش)')
+          .reduce((sum, t) => sum + Number(t.amount), 0);
+
+        const remaining = totalIncome - totalExpenses;
+
+        const baseInput = document.getElementById('baseIncomeInput');
+        if (document.activeElement !== baseInput) {
+          baseInput.value = state.baseIncome;
+        }
+
+        document.getElementById('extraIncomeNote').textContent =
+          extraIncome > 0
+            ? `يشمل +${formatSAR(extraIncome)} ر.س دخل إضافي (الإجمالي: ${formatSAR(totalIncome)})`
+            : 'عدّل الرقم مباشرة أو أضف دخل إضافي';
+
+        document.getElementById('totalExpensesVal').textContent = formatSAR(totalExpenses);
+        document.getElementById('expenseCountNote').textContent = `${expenses.length} عملية مصروف مسجلة`;
+
+        document.getElementById('cashWithdrawalsVal').textContent = formatSAR(cashTotal);
+        const cashPct = totalExpenses > 0 ? Math.round((cashTotal / totalExpenses) * 100) : 0;
+        document.getElementById('cashPercentNote').textContent = `${cashPct}% من إجمالي المصاريف`;
+
+        document.getElementById('remainingBalanceVal').textContent = formatSAR(remaining);
+
+        const remCard = document.getElementById('remainingCard');
+        const remValWrap = document.getElementById('remainingValWrap');
+        const remIconWrap = document.getElementById('remainingIconWrap');
+        const remNote = document.getElementById('remainingStatusNote');
+
+        if (remaining < 0) {
+          remCard.className = 'bg-rose-50/60 rounded-2xl p-5 card-shadow border border-rose-300 transition-colors';
+          remValWrap.className = 'text-2xl font-extrabold text-rose-700';
+          remIconWrap.className = 'w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center';
+          remNote.className = 'text-[11px] text-rose-600 font-bold mt-2';
+          remNote.textContent = 'تنبيه: تجاوزت دخلك الشهري!';
+        } else {
+          remCard.className = 'bg-white rounded-2xl p-5 card-shadow border border-emerald-200 transition-colors';
+          remValWrap.className = 'text-2xl font-extrabold text-emerald-700';
+          remIconWrap.className = 'w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center';
+          remNote.className = 'text-[11px] text-emerald-600 font-semibold mt-2';
+          remNote.textContent = remaining === 0 ? 'وصلت لحد الدخل بالكامل' : 'الوضع المالي مستقر';
+        }
+      }
+
+      function getSpentByCategory() {
+        const spent = {};
+        CATEGORIES.forEach(c => { spent[c.name] = 0; });
+        state.transactions
+          .filter(t => t.type === 'expense')
+          .forEach(t => {
+            spent[t.category] = (spent[t.category] || 0) + Number(t.amount);
+          });
+        return spent;
+      }
+
+      function renderChart() {
+        const spent = getSpentByCategory();
+        const labels = [];
+        const data = [];
+        const colors = [];
+
+        CATEGORIES.forEach(c => {
+          if (spent[c.name] > 0) {
+            labels.push(c.name);
+            data.push(spent[c.name]);
+            colors.push(c.color);
+          }
+        });
+
+        const canvas = document.getElementById('expensesChart');
+        const emptyState = document.getElementById('chartEmptyState');
+
+        if (data.length === 0) {
+          canvas.classList.add('opacity-0');
+          emptyState.classList.remove('hidden');
+          if (chartInstance) {
+            chartInstance.destroy();
+            chartInstance = null;
+          }
+          return;
+        }
+
+        canvas.classList.remove('opacity-0');
+        emptyState.classList.add('hidden');
+
+        if (chartInstance) {
+          chartInstance.data.labels = labels;
+          chartInstance.data.datasets[0].data = data;
+          chartInstance.data.datasets[0].backgroundColor = colors;
+          chartInstance.update();
+          return;
+        }
+
+        chartInstance = new Chart(canvas, {
+          type: 'doughnut',
+          data: {
+            labels,
+            datasets: [{
+              data,
+              backgroundColor: colors,
+              borderWidth: 2,
+              borderColor: '#ffffff',
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '66%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                rtl: true,
+                labels: {
+                  font: { family: 'Tajawal', size: 12, weight: 'bold' },
+                  padding: 12,
+                  usePointStyle: true,
+                  pointStyle: 'circle'
+                }
+              },
+              tooltip: {
+                rtl: true,
+                bodyFont: { family: 'Tajawal', size: 13 },
+                callbacks: {
+                  label: ctx => ` ${ctx.label}: ${formatSAR(ctx.raw)} ر.س`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderCategoryBudgets() {
+        const container = document.getElementById('categoryBudgetsList');
+        const spent = getSpentByCategory();
+        container.innerHTML = '';
+
+        CATEGORIES.forEach(c => {
+          const spentVal = spent[c.name] || 0;
+          const limitVal = Number(state.budgetLimits[c.name] || 0);
+          const pct = limitVal > 0 ? Math.round((spentVal / limitVal) * 100) : (spentVal > 0 ? 100 : 0);
+          const barWidth = Math.min(pct, 100);
+
+          let barColor = 'bg-emerald-500';
+          let badgeColor = 'bg-emerald-50 text-emerald-700';
+          let statusText = 'ضمن الحد';
+
+          if (pct >= 100) {
+            barColor = 'bg-rose-500';
+            badgeColor = 'bg-rose-50 text-rose-700';
+            statusText = 'تجاوزت الحد!';
+          } else if (pct >= 75) {
+            barColor = 'bg-amber-500';
+            badgeColor = 'bg-amber-50 text-amber-700';
+            statusText = 'قربت من الحد';
+          }
+
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-slate-50 transition';
+          row.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.color}"></span>
+                <span class="text-sm font-bold text-slate-800">${c.name}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${pct}% • ${statusText}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs">
+                <span class="font-bold text-slate-700">${formatSAR(spentVal)}</span>
+                <span class="text-slate-400">/</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="50"
+                  value="${limitVal}"
+                  data-cat-limit="${c.name}"
+                  class="w-20 text-center font-bold text-slate-800 bg-white border border-slate-200 rounded-lg px-1.5 py-0.5 focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none"
+                  title="الحد الشهري للفئة"
+                />
+                <span class="text-slate-500 font-medium">ر.س</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300 ${barColor}" style="width:${barWidth}%"></div>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+
+        container.querySelectorAll('input[data-cat-limit]').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            const cat = e.target.getAttribute('data-cat-limit');
+            const val = Math.max(0, Number(e.target.value) || 0);
+            state.budgetLimits[cat] = val;
+            saveState();
+            renderCategoryBudgets();
+            showToast(`تم تحديث سقف "${cat}" إلى ${formatSAR(val)} ر.س`);
+          });
+        });
+      }
+
+      function renderDebts() {
+        const list = document.getElementById('debtsList');
+        const totalDebt = state.debts.reduce((s, d) => s + Number(d.total), 0);
+        const totalPaid = state.debts.reduce((s, d) => s + Math.min(Number(d.paid), Number(d.total)), 0);
+        const totalRemaining = Math.max(0, totalDebt - totalPaid);
+
+        document.getElementById('totalDebtVal').textContent = formatSAR(totalDebt);
+        document.getElementById('totalDebtPaidVal').textContent = formatSAR(totalPaid);
+        document.getElementById('totalDebtRemainingVal').textContent = formatSAR(totalRemaining);
+
+        list.innerHTML = '';
+
+        if (state.debts.length === 0) {
+          list.innerHTML = `
+            <div class="md:col-span-2 rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+              <p class="text-sm font-bold text-slate-600">لا توجد ديون مسجلة حالياً</p>
+              <p class="text-xs text-slate-400 mt-1">أضف قروضك أو أقساط تابي/تمارا لمتابعة خطة السداد</p>
+            </div>
+          `;
+          return;
+        }
+
+        state.debts.forEach(d => {
+          const total = Number(d.total);
+          const paid = Math.min(Number(d.paid), total);
+          const remaining = Math.max(0, total - paid);
+          const monthly = Math.max(1, Number(d.monthly));
+          const pct = total > 0 ? Math.round((paid / total) * 100) : 0;
+          const monthsLeft = remaining === 0 ? 0 : Math.ceil(remaining / monthly);
+
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-slate-200 p-4 bg-slate-50/50 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-display font-bold text-slate-900">${escapeHtml(d.name)}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">القسط الشهري: <strong class="text-slate-700">${formatSAR(monthly)} ر.س</strong></p>
+                </div>
+                <button data-delete-debt="${d.id}" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition" title="حذف الدين">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+              </div>
+
+              <div class="mt-3">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-emerald-700">تم سداد ${formatSAR(paid)} ر.س (${pct}%)</span>
+                  <span class="text-rose-700">المتبقي ${formatSAR(remaining)} ر.س</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/70">
+              <span class="text-xs font-bold ${remaining === 0 ? 'text-emerald-600' : 'text-slate-600'}">
+                ${remaining === 0 ? 'مُسدّد بالكامل 🎉' : `متبقي تقريباً: ${monthsLeft} شهر`}
+              </span>
+              ${remaining > 0 ? `
+                <button data-pay-debt="${d.id}" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                  سداد دفعة
+                </button>
+              ` : ''}
+            </div>
+          `;
+          list.appendChild(card);
+        });
+
+        list.querySelectorAll('[data-delete-debt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-debt');
+            state.debts = state.debts.filter(d => d.id !== id);
+            saveState();
+            renderDebts();
+            showToast('تم حذف الدين من الخطة');
+          });
+        });
+
+        list.querySelectorAll('[data-pay-debt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-pay-debt');
+            const debt = state.debts.find(d => d.id === id);
+            if (!debt) return;
+            const remaining = Math.max(0, Number(debt.total) - Number(debt.paid));
+            document.getElementById('payDebtId').value = debt.id;
+            document.getElementById('payDebtTitle').textContent = `${debt.name} (المتبقي: ${formatSAR(remaining)} ر.س)`;
+            document.getElementById('payDebtAmount').value = Math.min(Number(debt.monthly), remaining);
+            openModal('payDebtModal');
+          });
+        });
+      }
+
+      function renderTransactions() {
+        const tbody = document.getElementById('transactionsBody');
+        const emptyState = document.getElementById('transactionsEmptyState');
+        const q = currentSearch.trim().toLowerCase();
+
+        const filtered = state.transactions
+          .slice()
+          .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0))
+          .filter(t => {
+            if (currentFilter === 'cash' && t.method !== 'سحب صراف (كاش)') return false;
+            if (currentFilter === 'mada' && t.method !== 'بطاقة مدى') return false;
+            if (currentFilter === 'transfer' && t.method !== 'تحويل بنكي') return false;
+            if (currentFilter === 'debt' && t.category !== 'سداد ديون' && t.method !== 'تابي / تمارا') return false;
+            if (q) {
+              const hay = `${t.note || ''} ${t.category || ''} ${t.method || ''} ${t.date || ''} ${t.amount || ''}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+
+        tbody.innerHTML = '';
+        if (filtered.length === 0) {
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        filtered.forEach(t => {
+          const isIncome = t.type === 'income';
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50/80 transition';
+          tr.innerHTML = `
+            <td class="py-3 px-2 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(t.date || '')}</td>
+            <td class="py-3 px-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${isIncome ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'}">
+                ${isIncome ? 'دخل إضافي' : escapeHtml(t.category)}
+              </span>
+            </td>
+            <td class="py-3 px-2 text-xs font-semibold text-slate-600 whitespace-nowrap">${isIncome ? 'إيداع / دخل' : escapeHtml(t.method)}</td>
+            <td class="py-3 px-2 text-xs text-slate-500 max-w-[180px] truncate">${escapeHtml(t.note || '—')}</td>
+            <td class="py-3 px-2 text-sm font-extrabold whitespace-nowrap ${isIncome ? 'text-emerald-600' : 'text-rose-600'}">
+              ${isIncome ? '+' : '-'}${formatSAR(t.amount)} ر.س
+            </td>
+            <td class="py-3 px-2 text-center">
+              <button data-delete-tx="${t.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="حذف العملية">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                </svg>
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('[data-delete-tx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-tx');
+            state.transactions = state.transactions.filter(t => t.id !== id);
+            saveState();
+            renderAll();
+            showToast('تم حذف العملية وإعادة الحساب فوراً');
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function exportCSV() {
+        const headers = ['التاريخ', 'النوع', 'الفئة', 'طريقة الدفع', 'المبلغ (ر.س)', 'ملاحظة'];
+        const rows = state.transactions.map(t => [
+          t.date || '',
+          t.type === 'income' ? 'دخل' : 'مصروف',
+          t.type === 'income' ? 'دخل إضافي' : (t.category || ''),
+          t.type === 'income' ? 'إيداع' : (t.method || ''),
+          t.type === 'income' ? t.amount : -Math.abs(t.amount),
+          (t.note || '').replace(/"/g, '""')
+        ]);
+
+        const csvLines = [
+          headers.map(h => `"${h}"`).join(','),
+          ...rows.map(r => r.map(cell => `"${cell}"`).join(','))
+        ];
+
+        // Add UTF-8 BOM for Arabic compatibility in Excel & Google Sheets
+        const bom = '\uFEFF';
+        const blob = new Blob([bom + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'مدير_مصاريفي.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير ملف مدير_مصاريفي.csv بنجاح');
+      }
+
+      function backupJSON() {
+        try {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'نسخة_مدير_مصاريفي.json';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(url);
+          showToast('تم حفظ النسخة الاحتياطية (JSON) بنجاح');
+        } catch (err) {
+          console.error(err);
+          showToast('تعذّر إنشاء النسخة الاحتياطية', 'error');
+        }
+      }
+
+      function restoreJSON(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const def = createDefaultState();
+            state = {
+              baseIncome: typeof parsed.baseIncome === 'number' ? parsed.baseIncome : def.baseIncome,
+              transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+              debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+              budgetLimits: Object.assign({}, def.budgetLimits, parsed.budgetLimits || {})
+            };
+            saveState();
+            renderAll();
+            showToast('تمت استعادة البيانات بنجاح!');
+          } catch (err) {
+            console.error(err);
+            showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+          } finally {
+            event.target.value = '';
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      // Event Listeners
+      document.getElementById('openExpenseBtn').addEventListener('click', () => {
+        document.getElementById('expDate').value = getTodayISO();
+        openModal('expenseModal');
+      });
+
+      document.getElementById('mobileQuickAddBtn').addEventListener('click', () => {
+        document.getElementById('expDate').value = getTodayISO();
+        openModal('expenseModal');
+      });
+
+      document.getElementById('mobileInstallHintBtn').addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+        } else {
+          showToast('لتثبيته كتطبيق: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية»', 'warning');
+        }
+      });
+
+      document.getElementById('openIncomeBtn').addEventListener('click', () => {
+        document.getElementById('incDate').value = getTodayISO();
+        openModal('incomeModal');
+      });
+
+      document.getElementById('openDebtBtn').addEventListener('click', () => {
+        openModal('debtModal');
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+      document.getElementById('backupJsonBtn').addEventListener('click', backupJSON);
+      document.getElementById('restoreJsonInput').addEventListener('change', restoreJSON);
+      document.getElementById('txSearchInput').addEventListener('input', (e) => {
+        currentSearch = e.target.value || '';
+        renderTransactions();
+      });
+
+      document.getElementById('confirmResetYes').addEventListener('click', () => {
+        state = {
+          baseIncome: 0,
+          transactions: [],
+          debts: [],
+          budgetLimits: createDefaultState().budgetLimits
+        };
+        saveState();
+        renderAll();
+        closeModal('resetConfirmModal');
+        showToast('تم مسح جميع البيانات والبدء من الصفر');
+      });
+
+      document.getElementById('resetAllBtn').addEventListener('click', () => {
+        openModal('resetConfirmModal');
+      });
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+      });
+
+      // Inline Base Income Edit
+      document.getElementById('baseIncomeInput').addEventListener('input', (e) => {
+        state.baseIncome = Math.max(0, Number(e.target.value) || 0);
+        saveState();
+        renderKPIs();
+      });
+
+      // Submit Expense Form
+      document.getElementById('expenseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = Number(document.getElementById('expAmount').value);
+        if (!amount || amount <= 0) return;
+
+        state.transactions.push({
+          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: 'expense',
+          amount,
+          method: document.getElementById('expMethod').value,
+          category: document.getElementById('expCategory').value,
+          date: document.getElementById('expDate').value || getTodayISO(),
+          note: document.getElementById('expNote').value.trim(),
+          createdAt: Date.now()
+        });
+
+        saveState();
+        e.target.reset();
+        document.getElementById('expDate').value = getTodayISO();
+        closeModal('expenseModal');
+        renderAll();
+        showToast(`تم تسجيل ${formatSAR(amount)} ر.س وتحديث الإجمالي`);
+      });
+
+      // Submit Income Form
+      document.getElementById('incomeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = Number(document.getElementById('incAmount').value);
+        if (!amount || amount <= 0) return;
+
+        state.transactions.push({
+          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: 'income',
+          amount,
+          method: 'إيداع / دخل',
+          category: 'دخل إضافي',
+          date: document.getElementById('incDate').value || getTodayISO(),
+          note: document.getElementById('incNote').value.trim(),
+          createdAt: Date.now()
+        });
+
+        saveState();
+        e.target.reset();
+        document.getElementById('incDate').value = getTodayISO();
+        closeModal('incomeModal');
+        renderAll();
+        showToast(`تمت إضافة دخل بمبلغ ${formatSAR(amount)} ر.س`);
+      });
+
+      // Submit Debt Form
+      document.getElementById('debtForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('debtName').value.trim();
+        const total = Number(document.getElementById('debtTotal').value);
+        const paid = Math.max(0, Number(document.getElementById('debtPaid').value) || 0);
+        const monthly = Number(document.getElementById('debtMonthly').value);
+        if (!name || total <= 0 || monthly <= 0) return;
+
+        state.debts.push({
+          id: 'debt_' + Date.now(),
+          name,
+          total,
+          paid: Math.min(paid, total),
+          monthly
+        });
+
+        saveState();
+        e.target.reset();
+        closeModal('debtModal');
+        renderDebts();
+        showToast(`تمت إضافة "${name}" إلى قائمة الديون`);
+      });
+
+      // Submit Pay Debt Form
+      document.getElementById('payDebtForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('payDebtId').value;
+        const amount = Number(document.getElementById('payDebtAmount').value);
+        const method = document.getElementById('payDebtMethod').value;
+        const debt = state.debts.find(d => d.id === id);
+        if (!debt || amount <= 0) return;
+
+        debt.paid = Math.min(Number(debt.total), Number(debt.paid) + amount);
+
+        // Automatically record in expense log
+        state.transactions.push({
+          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: 'expense',
+          amount,
+          method,
+          category: 'سداد ديون',
+          date: getTodayISO(),
+          note: `سداد دفعة: ${debt.name}`,
+          createdAt: Date.now()
+        });
+
+        saveState();
+        closeModal('payDebtModal');
+        renderAll();
+        showToast(`تم سداد ${formatSAR(amount)} ر.س من "${debt.name}" وتسجيلها بالمصاريف`);
+      });
+
+      // Filter Chips
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          currentFilter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach(c => {
+            c.className = 'filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          });
+          chip.className = 'filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition';
+          renderTransactions();
+        });
+      });
+
+      // Initial render
+      window.addEventListener('DOMContentLoaded', () => {
+        setupPWA();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
