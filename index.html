@@ -372,6 +372,33 @@
       <div id="suppliesList" class="space-y-4"></div>
     </section>
 
+    <!-- Weekly Comparison & Monthly Archive Section -->
+    <section id="section-weekly" class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-slate-900">المقارنة الأسبوعية وأرشيف الأشهر</h2>
+          <p class="text-xs text-slate-500">تابع مصاريف كل أسبوع خلال الشهر وقارن بينها، وعند نهاية الشهر احفظه وابدأ شهراً جديداً</p>
+        </div>
+        <button
+          id="archiveMonthBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs font-bold transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0l-3-3m3 3l3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+          <span>حفظ الشهر وبدء شهر جديد</span>
+        </button>
+      </div>
+
+      <!-- Weekly Cards Grid -->
+      <div id="weeklyComparisonGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5"></div>
+
+      <!-- Archived Months List -->
+      <div class="pt-4 border-t border-slate-100">
+        <h3 class="font-display text-sm font-extrabold text-slate-800 mb-3">أرشيف الأشهر المحفوظة</h3>
+        <div id="archivedMonthsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
     <!-- Transactions History Section -->
     <section id="section-history" class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 scroll-mt-24">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
@@ -520,10 +547,10 @@
           <label class="block text-xs font-bold text-slate-600 mb-1">اسم الغرض *</label>
           <input id="supplyNameInput" type="text" required placeholder="مثال: عسل مانوكا / زيت جوز الهند" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">القسم *</label>
-            <select id="supplyCategoryInput" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold bg-white outline-none">
+            <select id="supplyCategoryInput" class="w-full rounded-xl border border-slate-300 px-2 py-2.5 text-xs font-semibold bg-white outline-none">
               <option value="بروتينات">بروتينات</option>
               <option value="كارب">كارب</option>
               <option value="دهون">دهون</option>
@@ -533,13 +560,42 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">السعر (اختياري)</label>
-            <input id="supplyPriceInput" type="number" min="0" step="0.01" placeholder="0" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">سعر الحبة</label>
+            <input id="supplyPriceInput" type="number" min="0" step="0.01" placeholder="0" class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-xs font-bold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">الكمية</label>
+            <input id="supplyQtyInput" type="number" min="1" step="1" value="1" class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-xs font-bold focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none" />
           </div>
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
           إضافة إلى قائمة المستلزمات
         </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Archive Month & Start New Month -->
+  <div id="archiveMonthModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 modal-backdrop p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-lg font-extrabold text-slate-900">حفظ الشهر وبدء شهر جديد</h3>
+        <button data-close="archiveMonthModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+        سيتم حفظ ملخص مصاريفك وأسابيعك الحالية في <strong>أرشيف الأشهر</strong>، ثم تصفير سجل العمليات فقط لبدء الشهر الجديد مع <strong>بقاء الدخل الثابت، أسقف الفئات، الديون، وقائمة المستلزمات كما هي تماماً</strong>.
+      </p>
+      <form id="archiveMonthForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">اسم الشهر المراد حفظه *</label>
+          <input id="archiveMonthLabel" type="text" required placeholder="مثال: شهر 12 / 2026" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none" />
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">حفظ وبدء شهر جديد</button>
+          <button type="button" data-close="archiveMonthModal" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">إلغاء</button>
+        </div>
       </form>
     </div>
   </div>
@@ -759,6 +815,7 @@
           category: pair[0],
           name: pair[1],
           price: '',
+          qty: 1,
           checked: false
         }));
       }
@@ -780,6 +837,7 @@
           transactions: [],
           debts: [],
           supplies: createDefaultSupplies(),
+          archivedMonths: [],
           budgetLimits: limits
         };
       }
@@ -912,7 +970,15 @@
         renderCategoryBudgets();
         renderDebts();
         renderSupplies();
+        renderWeeklyComparison();
+        renderArchivedMonths();
         renderTransactions();
+      }
+
+      function getSupplyItemTotal(item) {
+        const p = Number(item.price) || 0;
+        const q = Math.max(1, Number(item.qty) || 1);
+        return p * q;
       }
 
       function renderSupplies() {
@@ -924,7 +990,7 @@
         if (!tabsEl || !listEl) return;
 
         const checkedItems = state.supplies.filter(s => s.checked);
-        const checkedTotal = checkedItems.reduce((sum, s) => sum + (Number(s.price) || 0), 0);
+        const checkedTotal = checkedItems.reduce((sum, s) => sum + getSupplyItemTotal(s), 0);
         document.getElementById('suppliesCheckedTotalVal').textContent = formatSAR(checkedTotal);
         document.getElementById('suppliesCheckedCountVal').textContent = checkedItems.length;
         document.getElementById('suppliesTotalCountVal').textContent = state.supplies.length;
@@ -948,7 +1014,7 @@
         catsToShow.forEach(cat => {
           const items = state.supplies.filter(s => s.category === cat);
           if (items.length === 0) return;
-          const catSum = items.filter(s => s.checked).reduce((a, b) => a + (Number(b.price) || 0), 0);
+          const catSum = items.filter(s => s.checked).reduce((a, b) => a + getSupplyItemTotal(b), 0);
 
           const group = document.createElement('div');
           group.className = 'rounded-2xl border border-slate-200/80 overflow-hidden';
@@ -958,29 +1024,44 @@
               <span class="text-xs font-bold text-emerald-700">${formatSAR(catSum)} ر.س</span>
             </div>
             <div class="divide-y divide-slate-100 bg-white">
-              ${items.map(item => `
-                <div class="px-3 py-2.5 flex items-center justify-between gap-2 ${item.checked ? 'bg-emerald-50/40' : ''}">
-                  <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+              ${items.map(item => {
+                const qty = Math.max(1, Number(item.qty) || 1);
+                const itemTotal = getSupplyItemTotal(item);
+                return `
+                <div class="px-3 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 ${item.checked ? 'bg-emerald-50/40' : ''}">
+                  <label class="flex items-center gap-2.5 flex-1 min-w-[140px] cursor-pointer">
                     <input type="checkbox" data-supply-check="${item.id}" ${item.checked ? 'checked' : ''} class="w-4 h-4 accent-emerald-600 rounded shrink-0" />
                     <span class="text-xs sm:text-sm font-semibold ${item.checked ? 'text-emerald-800 line-through' : 'text-slate-800'} truncate">${escapeHtml(item.name)}</span>
                   </label>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <input
                       type="number"
+                      min="1"
+                      step="1"
+                      value="${qty}"
+                      data-supply-qty="${item.id}"
+                      title="الكمية"
+                      class="w-12 text-center text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg px-1 py-1.5 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none"
+                    />
+                    <span class="text-[10px] font-bold text-slate-400">×</span>
+                    <input
+                      type="number"
                       min="0"
                       step="0.5"
                       value="${item.price !== undefined && item.price !== '' ? item.price : ''}"
                       data-supply-price="${item.id}"
-                      placeholder="المبلغ"
-                      class="w-20 text-center text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none"
+                      placeholder="السعر"
+                      title="سعر الحبة الواحدة"
+                      class="w-16 text-center text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-1.5 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none"
                     />
-                    <span class="text-[10px] font-bold text-slate-400">ر.س</span>
+                    <span class="text-[11px] font-extrabold text-emerald-700 min-w-[56px] text-left">= ${formatSAR(itemTotal)}</span>
                     <button type="button" data-supply-del="${item.id}" class="p-1 rounded-lg text-slate-300 hover:text-rose-600 transition" title="حذف الغرض">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                   </div>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           `;
           listEl.appendChild(group);
@@ -992,6 +1073,18 @@
             const item = state.supplies.find(s => s.id === id);
             if (!item) return;
             item.checked = e.target.checked;
+            saveState();
+            renderSupplies();
+          });
+        });
+
+        listEl.querySelectorAll('[data-supply-qty]').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            const id = e.target.getAttribute('data-supply-qty');
+            const item = state.supplies.find(s => s.id === id);
+            if (!item) return;
+            item.qty = Math.max(1, parseInt(e.target.value, 10) || 1);
+            if (Number(item.price) > 0) item.checked = true;
             saveState();
             renderSupplies();
           });
@@ -1020,6 +1113,81 @@
         });
       }
 
+      function renderWeeklyComparison() {
+        const grid = document.getElementById('weeklyComparisonGrid');
+        if (!grid) return;
+
+        const weeks = [
+          { label: 'الأسبوع 1 (أيام 1 - 7)', total: 0, count: 0 },
+          { label: 'الأسبوع 2 (أيام 8 - 14)', total: 0, count: 0 },
+          { label: 'الأسبوع 3 (أيام 15 - 21)', total: 0, count: 0 },
+          { label: 'الأسبوع 4 (أيام 22 - 31)', total: 0, count: 0 }
+        ];
+
+        state.transactions
+          .filter(t => t.type === 'expense')
+          .forEach(t => {
+            const day = parseInt((t.date || '').split('-')[2], 10) || 1;
+            const idx = day <= 7 ? 0 : day <= 14 ? 1 : day <= 21 ? 2 : 3;
+            weeks[idx].total += Number(t.amount) || 0;
+            weeks[idx].count += 1;
+          });
+
+        const maxTotal = Math.max(1, ...weeks.map(w => w.total));
+
+        grid.innerHTML = weeks.map(w => {
+          const pct = Math.round((w.total / maxTotal) * 100);
+          const isHighest = w.total > 0 && w.total === maxTotal;
+          return `
+            <div class="rounded-2xl border ${isHighest ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50/60'} p-4">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold text-slate-500">${w.label}</span>
+                ${isHighest ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">الأعلى</span>' : ''}
+              </div>
+              <p class="text-xl font-extrabold text-slate-900 mt-1">${formatSAR(w.total)} <span class="text-xs font-bold text-slate-500">ر.س</span></p>
+              <p class="text-[11px] text-slate-400 font-semibold mt-0.5">${w.count} عملية مصروف</p>
+              <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden mt-2.5">
+                <div class="h-full rounded-full transition-all duration-300 ${isHighest ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${w.total > 0 ? pct : 0}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderArchivedMonths() {
+        const listEl = document.getElementById('archivedMonthsList');
+        if (!listEl) return;
+        const archives = Array.isArray(state.archivedMonths) ? state.archivedMonths : [];
+        if (archives.length === 0) {
+          listEl.innerHTML = '<p class="text-xs text-slate-400 font-semibold">لا توجد أشهر مؤرشفة بعد. عند نهاية الشهر اضغط زر «حفظ الشهر وبدء شهر جديد».</p>';
+          return;
+        }
+        listEl.innerHTML = archives.slice().reverse().map(a => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-slate-900">${escapeHtml(a.label)}</p>
+              <p class="text-[11px] text-slate-500 font-semibold mt-0.5">الدخل: ${formatSAR(a.income)} ر.س • المصاريف: ${formatSAR(a.totalExpenses)} ر.س • المتبقي: ${formatSAR(a.remaining)} ر.س</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600">${a.txCount || 0} عملية</span>
+              <button type="button" data-del-archive="${a.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="حذف من الأرشيف">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('[data-del-archive]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-archive');
+            state.archivedMonths = state.archivedMonths.filter(a => a.id !== id);
+            saveState();
+            renderArchivedMonths();
+            showToast('تم حذف الشهر من الأرشيف');
+          });
+        });
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1031,6 +1199,7 @@
             transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
             debts: Array.isArray(parsed.debts) ? parsed.debts : [],
             supplies: Array.isArray(parsed.supplies) && parsed.supplies.length > 0 ? parsed.supplies : createDefaultSupplies(),
+            archivedMonths: Array.isArray(parsed.archivedMonths) ? parsed.archivedMonths : [],
             budgetLimits: Object.assign({}, def.budgetLimits, parsed.budgetLimits || {})
           };
         } catch (err) {
@@ -1109,6 +1278,7 @@
               transactions: Array.isArray(data.transactions) ? data.transactions : [],
               debts: Array.isArray(data.debts) ? data.debts : [],
               supplies: Array.isArray(data.supplies) && data.supplies.length > 0 ? data.supplies : createDefaultSupplies(),
+              archivedMonths: Array.isArray(data.archivedMonths) ? data.archivedMonths : [],
               budgetLimits: Object.assign({}, def.budgetLimits, data.budgetLimits || {})
             };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1610,6 +1780,7 @@
         const name = document.getElementById('supplyNameInput').value.trim();
         const category = document.getElementById('supplyCategoryInput').value;
         const price = document.getElementById('supplyPriceInput').value;
+        const qty = Math.max(1, parseInt(document.getElementById('supplyQtyInput').value, 10) || 1);
         if (!name) return;
         if (!Array.isArray(state.supplies)) state.supplies = createDefaultSupplies();
         state.supplies.push({
@@ -1617,13 +1788,53 @@
           category,
           name,
           price: price || '',
+          qty,
           checked: Number(price) > 0
         });
         saveState();
         e.target.reset();
+        document.getElementById('supplyQtyInput').value = 1;
         closeModal('addSupplyModal');
         renderSupplies();
         showToast(`تمت إضافة "${name}" إلى قسم ${category}`);
+      });
+
+      document.getElementById('archiveMonthBtn').addEventListener('click', () => {
+        const now = new Date();
+        document.getElementById('archiveMonthLabel').value = `شهر ${now.getMonth() + 1} / ${now.getFullYear()}`;
+        openModal('archiveMonthModal');
+      });
+
+      document.getElementById('archiveMonthForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const label = document.getElementById('archiveMonthLabel').value.trim();
+        if (!label) return;
+
+        const extraIncome = state.transactions.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+        const totalIncome = (Number(state.baseIncome) || 0) + extraIncome;
+        const totalExpenses = state.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+
+        if (!Array.isArray(state.archivedMonths)) state.archivedMonths = [];
+        state.archivedMonths.push({
+          id: 'arc_' + Date.now(),
+          label,
+          income: totalIncome,
+          totalExpenses,
+          remaining: totalIncome - totalExpenses,
+          txCount: state.transactions.length,
+          savedAt: getTodayISO()
+        });
+
+        // Clear only transactions and uncheck supplies for the new month
+        state.transactions = [];
+        if (Array.isArray(state.supplies)) {
+          state.supplies.forEach(s => { s.checked = false; });
+        }
+
+        saveState();
+        closeModal('archiveMonthModal');
+        renderAll();
+        showToast(`تم حفظ "${label}" وبدء شهر جديد بنجاح!`);
       });
 
       document.getElementById('uncheckAllSuppliesBtn').addEventListener('click', () => {
@@ -1637,7 +1848,7 @@
       document.getElementById('logSuppliesExpenseBtn').addEventListener('click', () => {
         if (!Array.isArray(state.supplies)) return;
         const checkedItems = state.supplies.filter(s => s.checked && Number(s.price) > 0);
-        const total = checkedItems.reduce((sum, s) => sum + Number(s.price), 0);
+        const total = checkedItems.reduce((sum, s) => sum + getSupplyItemTotal(s), 0);
         if (total <= 0) {
           showToast('أدخل مبلغاً لغرض واحد على الأقل أولاً', 'warning');
           return;
