@@ -107,71 +107,88 @@
         </div>
 
         <!-- Quick Action Buttons -->
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-2 relative">
           <button
             id="openExpenseBtn"
-            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm shadow-emerald-600/25 transition"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-sm shadow-emerald-600/25 transition"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
-            <span>تسجيل مصروف / سحب كاش</span>
-          </button>
-
-          <button
-            id="openIncomeBtn"
-            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-800 text-sm font-bold transition"
-          >
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19.5v-15m0 0l-6.75 6.75M12 4.5l6.75 6.75" />
-            </svg>
-            <span>+ إضافة دخل</span>
-          </button>
-
-          <button
-            id="exportCsvBtn"
-            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-sm font-bold transition"
-            title="تصدير ملف CSV متوافق مع إكسل وقوقل شيت"
-          >
-            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-            </svg>
-            <span>تصدير CSV</span>
-          </button>
-
-          <button
-            id="backupJsonBtn"
-            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-sm font-bold transition"
-            title="حفظ نسخة احتياطية كاملة بصيغة JSON"
-          >
-            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
-            </svg>
-            <span>نسخ JSON</span>
+            <span>مصروف جديد</span>
           </button>
 
           <button
             id="openSyncBtn"
-            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 active:scale-[0.98] text-emerald-700 text-sm font-bold transition"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 active:scale-[0.98] text-emerald-700 text-xs font-bold transition"
             title="ربط ومزامنة البيانات بين جهازين عبر Google Sheets"
           >
             <svg id="syncBtnIcon" class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
             </svg>
-            <span id="syncBtnLabel">مزامنة سحابية</span>
+            <span id="syncBtnLabel" class="hidden sm:inline">مزامنة سحابية</span>
           </button>
 
-          <label
-            for="restoreJsonInput"
-            class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-sm font-bold transition"
-            title="استعادة بيانات من ملف JSON"
-          >
-            <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-            </svg>
-            <span>استعادة JSON</span>
-            <input id="restoreJsonInput" type="file" accept=".json,application/json" class="hidden" />
-          </label>
+          <!-- Collapsible Header Menu Button -->
+          <div class="relative">
+            <button
+              id="headerMenuBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-xs font-bold transition"
+              title="المزيد من الخيارات"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+              </svg>
+              <span>الخيارات</span>
+            </button>
+
+            <div
+              id="headerMenuDropdown"
+              class="hidden absolute left-0 mt-2 w-52 rounded-2xl bg-white border border-slate-200 shadow-xl p-2 z-50 space-y-1"
+            >
+              <button
+                id="openIncomeBtn"
+                class="w-full flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-800 text-xs font-bold transition text-right"
+              >
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19.5v-15m0 0l-6.75 6.75M12 4.5l6.75 6.75" />
+                </svg>
+                <span>إضافة دخل إضافي</span>
+              </button>
+
+              <button
+                id="exportCsvBtn"
+                class="w-full flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-700 text-xs font-bold transition text-right"
+              >
+                <svg class="w-4 h-4 text-teal-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span>تصدير CSV (إكسل)</span>
+              </button>
+
+              <button
+                id="backupJsonBtn"
+                class="w-full flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-700 text-xs font-bold transition text-right"
+              >
+                <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+                </svg>
+                <span>حفظ نسخة (JSON)</span>
+              </button>
+
+              <label
+                for="restoreJsonInput"
+                class="cursor-pointer w-full flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-700 text-xs font-bold transition text-right"
+              >
+                <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+                <span>استعادة نسخة (JSON)</span>
+                <input id="restoreJsonInput" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -258,9 +275,14 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- Doughnut Chart -->
       <div class="lg:col-span-5 bg-white rounded-2xl p-5 card-shadow border border-slate-100 flex flex-col">
-        <h2 class="font-display text-lg font-extrabold text-slate-900 mb-1">أين تذهب أموالك؟</h2>
-        <p class="text-xs text-slate-500 mb-4">توزيع المصاريف حسب الفئة</p>
-        <div class="relative flex-1 min-h-[260px] flex items-center justify-center">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-slate-900">أين تذهب أموالك؟</h2>
+            <p class="text-xs text-slate-500">توزيع المصاريف حسب الفئة</p>
+          </div>
+          <button type="button" data-collapse-target="chartBody" class="collapse-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition">طي</button>
+        </div>
+        <div id="chartBody" class="relative flex-1 min-h-[260px] flex items-center justify-center mt-3">
           <canvas id="expensesChart"></canvas>
           <div id="chartEmptyState" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-4">
             <p class="text-sm font-bold text-slate-500">لا توجد مصاريف مسجلة بعد</p>
@@ -271,33 +293,40 @@
 
       <!-- Category Limits -->
       <div class="lg:col-span-7 bg-white rounded-2xl p-5 card-shadow border border-slate-100">
-        <div class="mb-4">
-          <h2 class="font-display text-lg font-extrabold text-slate-900">أسقف الفئات الشهرية</h2>
-          <p class="text-xs text-slate-500">عدّل الحد الشهري لكل فئة مباشرة وسيتم حفظه وتحديث النسب فوراً</p>
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-slate-900">أسقف الفئات الشهرية</h2>
+            <p class="text-xs text-slate-500">عدّل الحد الشهري لكل فئة مباشرة وسيتم حفظه وتحديث النسب فوراً</p>
+          </div>
+          <button type="button" data-collapse-target="categoryBudgetsList" class="collapse-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition shrink-0">طي</button>
         </div>
-        <div id="categoryBudgetsList" class="space-y-3"></div>
+        <div id="categoryBudgetsList" class="space-y-3 mt-4"></div>
       </div>
     </section>
 
     <!-- Debt Payoff Plan Section -->
     <section id="section-debts" class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-display text-lg font-extrabold text-slate-900">خطة سداد الديون</h2>
           <p class="text-xs text-slate-500">أضف قروضك أو أقساط تابي وتمارا وتابع نسبة السداد</p>
         </div>
-        <button
-          id="openDebtBtn"
-          type="button"
-          class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-bold transition"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-          </svg>
-          <span>إضافة دين جديد</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <button
+            id="openDebtBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-bold transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>إضافة دين جديد</span>
+          </button>
+          <button type="button" data-collapse-target="debtsSectionBody" class="collapse-btn px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">طي</button>
+        </div>
       </div>
 
+      <div id="debtsSectionBody" class="mt-5">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
         <div class="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
           <span class="text-xs font-bold text-slate-500">إجمالي الديون</span>
@@ -314,14 +343,15 @@
       </div>
 
       <div id="debtsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
     </section>
 
     <!-- Shopping / Supplies Section -->
     <section id="section-supplies" class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-display text-lg font-extrabold text-slate-900">المستلزمات والمقاضي</h2>
-          <p class="text-xs text-slate-500">اكتب السعر جنب كل غرض وقت الشراء وحدّد ما تم شراؤه، وتتزامن تلقائياً بين أجهزتك</p>
+          <p class="text-xs text-slate-500">اكتب السعر والكمية وقت الشراء — مطوية افتراضياً لترتيب صفحة الملخص</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button
@@ -339,11 +369,13 @@
             type="button"
             class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-bold transition"
           >
-            <span>ترحيل المشتريات للمصاريف</span>
+            <span>ترحيل للمصاريف</span>
           </button>
+          <button type="button" data-collapse-target="suppliesSectionBody" class="collapse-btn px-2.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition">فتح</button>
         </div>
       </div>
 
+      <div id="suppliesSectionBody" class="hidden mt-4">
       <!-- Supplies Summary Mini Bar -->
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
         <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-3">
@@ -370,25 +402,30 @@
 
       <!-- Supplies List Container -->
       <div id="suppliesList" class="space-y-4"></div>
+      </div>
     </section>
 
     <!-- Weekly Comparison & Monthly Archive Section -->
     <section id="section-weekly" class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-display text-lg font-extrabold text-slate-900">المقارنة الأسبوعية وأرشيف الأشهر</h2>
-          <p class="text-xs text-slate-500">تابع مصاريف كل أسبوع خلال الشهر وقارن بينها، وعند نهاية الشهر احفظه وابدأ شهراً جديداً</p>
+          <p class="text-xs text-slate-500">تابع مصاريف كل أسبوع خلال الشهر، وعند نهاية الشهر احفظه وابدأ شهراً جديداً</p>
         </div>
-        <button
-          id="archiveMonthBtn"
-          type="button"
-          class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs font-bold transition"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0l-3-3m3 3l3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
-          <span>حفظ الشهر وبدء شهر جديد</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <button
+            id="archiveMonthBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs font-bold transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0l-3-3m3 3l3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+            <span>حفظ الشهر</span>
+          </button>
+          <button type="button" data-collapse-target="weeklySectionBody" class="collapse-btn px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">فتح</button>
+        </div>
       </div>
 
+      <div id="weeklySectionBody" class="hidden mt-4">
       <!-- Weekly Cards Grid -->
       <div id="weeklyComparisonGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5"></div>
 
@@ -397,25 +434,28 @@
         <h3 class="font-display text-sm font-extrabold text-slate-800 mb-3">أرشيف الأشهر المحفوظة</h3>
         <div id="archivedMonthsList" class="space-y-2.5"></div>
       </div>
+      </div>
     </section>
 
     <!-- Transactions History Section -->
     <section id="section-history" class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 scroll-mt-24">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
           <h2 class="font-display text-lg font-extrabold text-slate-900">سجل العمليات</h2>
           <p class="text-xs text-slate-500">ابحث أو صفّي حسب طريقة الدفع أو الفئة</p>
         </div>
-        <div class="w-full md:w-72">
+        <div class="flex items-center gap-2 w-full md:w-auto">
           <input
             id="txSearchInput"
             type="text"
             placeholder="ابحث بالملاحظة، الفئة، أو المبلغ..."
-            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none transition"
+            class="flex-1 md:w-72 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none transition"
           />
+          <button type="button" data-collapse-target="historySectionBody" class="collapse-btn px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition shrink-0">طي</button>
         </div>
       </div>
 
+      <div id="historySectionBody" class="mt-4">
       <div class="flex flex-wrap items-center gap-2 mb-4">
         <button type="button" data-filter="all" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition">الكل</button>
         <button type="button" data-filter="cash" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">كاش (صراف)</button>
@@ -449,6 +489,7 @@
         <button id="resetAllBtn" type="button" class="text-xs font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition">
           مسح جميع البيانات والبدء من الصفر
         </button>
+      </div>
       </div>
     </section>
   </main>
@@ -1954,6 +1995,56 @@
 
       document.querySelectorAll('[data-close]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+      });
+
+      // Header Dropdown Menu Toggle
+      const headerMenuBtn = document.getElementById('headerMenuBtn');
+      const headerMenuDropdown = document.getElementById('headerMenuDropdown');
+      if (headerMenuBtn && headerMenuDropdown) {
+        headerMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          headerMenuDropdown.classList.toggle('hidden');
+        });
+        headerMenuDropdown.addEventListener('click', () => {
+          headerMenuDropdown.classList.add('hidden');
+        });
+        document.addEventListener('click', () => {
+          headerMenuDropdown.classList.add('hidden');
+        });
+      }
+
+      // Collapsible Sections Logic
+      function setSectionExpanded(targetId, expand) {
+        const el = document.getElementById(targetId);
+        const btn = document.querySelector(`[data-collapse-target="${targetId}"]`);
+        if (!el) return;
+        if (expand) {
+          el.classList.remove('hidden');
+          if (btn) btn.textContent = 'طي';
+        } else {
+          el.classList.add('hidden');
+          if (btn) btn.textContent = 'فتح';
+        }
+      }
+
+      document.querySelectorAll('[data-collapse-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-collapse-target');
+          const el = document.getElementById(targetId);
+          if (!el) return;
+          const isHidden = el.classList.contains('hidden');
+          setSectionExpanded(targetId, isHidden);
+        });
+      });
+
+      // Auto-expand section when clicking bottom navigation links
+      document.querySelectorAll('nav a[href^="#section-"]').forEach(link => {
+        link.addEventListener('click', () => {
+          const href = link.getAttribute('href');
+          if (href === '#section-supplies') setSectionExpanded('suppliesSectionBody', true);
+          if (href === '#section-debts') setSectionExpanded('debtsSectionBody', true);
+          if (href === '#section-history') setSectionExpanded('historySectionBody', true);
+        });
       });
 
       // Inline Base Income Edit
