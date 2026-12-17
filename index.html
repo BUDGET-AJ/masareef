@@ -150,6 +150,17 @@
             <span>نسخ JSON</span>
           </button>
 
+          <button
+            id="openSyncBtn"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 active:scale-[0.98] text-emerald-700 text-sm font-bold transition"
+            title="ربط ومزامنة البيانات بين جهازين عبر Google Sheets"
+          >
+            <svg id="syncBtnIcon" class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            <span id="syncBtnLabel">مزامنة سحابية</span>
+          </button>
+
           <label
             for="restoreJsonInput"
             class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-700 text-sm font-bold transition"
@@ -561,59 +572,65 @@
     </div>
   </div>
 
+  <!-- Modal: Cloud Sync (Google Sheets Apps Script) -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 modal-backdrop p-0 sm:p-4">
+    <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-lg font-extrabold text-slate-900">مزامنة البيانات بين جهازين</h3>
+        <button data-close="syncModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">
+        اربط التطبيق بملف Google Sheet خاص بك باستخدام رابط <strong>Apps Script Web App</strong>، عشان تتحدث مصاريفك وديونك تلقائياً بين جوالاتك.
+      </p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">رابط المزامنة (Apps Script URL)</label>
+          <input
+            id="syncUrlInput"
+            type="url"
+            dir="ltr"
+            placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-mono focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none"
+          />
+        </div>
+
+        <p id="syncStatusText" class="text-[11px] font-bold text-slate-500">الحالة: غير مرتبط حالياً (التخزين محلي فقط)</p>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="saveSyncUrlBtn" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            حفظ الرابط وربط
+          </button>
+          <button id="syncNowBtn" type="button" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+            مزامنة الآن (جلب)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="pushSyncBtn" type="button" class="py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
+            رفع بيانات هذا الجهاز
+          </button>
+          <button id="disconnectSyncBtn" type="button" class="py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+            إلغاء الربط
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Application Script -->
   <script>
     (function () {
       const STORAGE_KEY = 'jm3an_expense_manager_local_v1';
-
-      // Setup Dynamic App Icon & Web App Manifest (Single-File PWA)
-      function setupPWA() {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#059669"/><path d="M44 74c0-11 9-20 20-20h64c11 0 20 9 20 20v44c0 11-9 20-20 20H64c-11 0-20-9-20-20V74z" fill="none" stroke="#fff" stroke-width="10"/><circle cx="128" cy="96" r="10" fill="#fff"/></svg>`;
-        const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-        const faviconEl = document.getElementById('appFavicon');
-        const appleIconEl = document.getElementById('appleTouchIcon');
-        if (faviconEl) faviconEl.href = iconDataUrl;
-        if (appleIconEl) appleIconEl.href = iconDataUrl;
-
-        const manifest = {
-          name: 'مدير مصاريفي',
-          short_name: 'مصاريفي',
-          description: 'تتبع المصاريف وسحوبات الكاش وسداد الديون محلياً',
-          start_url: '.',
-          display: 'standalone',
-          orientation: 'portrait',
-          background_color: '#f4f7f6',
-          theme_color: '#059669',
-          lang: 'ar',
-          dir: 'rtl',
-          icons: [
-            { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-            { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-          ]
-        };
-
-        try {
-          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-          const manifestUrl = URL.createObjectURL(manifestBlob);
-          const manifestLink = document.getElementById('dynamicManifest');
-          if (manifestLink) manifestLink.href = manifestUrl;
-        } catch (e) {
-          console.warn('Manifest setup skipped:', e);
-        }
-      }
-
-      let deferredInstallPrompt = null;
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-      });
-
+      const SYNC_URL_KEY = 'jm3an_expense_manager_sync_url_v1';
       const CATEGORIES = [
         { name: 'سداد ديون', color: '#e11d48', defaultLimit: 1500 },
-        { name: 'مقاضي', color: '#059669', defaultLimit: 1200 },
+        { name: 'مقاضي', color: '#10b981', defaultLimit: 1200 },
         { name: 'مطاعم وكافيهات', color: '#f59e0b', defaultLimit: 600 },
-        { name: 'بنزين ومواصلات', color: '#0284c7', defaultLimit: 500 },
-        { name: 'فواتير وسكن', color: '#6366f1', defaultLimit: 1800 },
+        { name: 'بنزين ومواصلات', color: '#3b82f6', defaultLimit: 500 },
+        { name: 'فواتير وسكن', color: '#0ea5e9', defaultLimit: 1800 },
         { name: 'مصاريف شخصية', color: '#8b5cf6', defaultLimit: 500 },
         { name: 'أخرى', color: '#64748b', defaultLimit: 400 }
       ];
@@ -640,6 +657,131 @@
       let currentFilter = 'all';
       let currentSearch = '';
       let chartInstance = null;
+      let deferredInstallPrompt = null;
+
+      function formatSAR(value) {
+        const num = Number(value) || 0;
+        return num.toLocaleString('en-US', {
+          minimumFractionDigits: Number.isInteger(num) ? 0 : 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const el = document.createElement('div');
+        const colors = {
+          success: 'bg-emerald-600 text-white',
+          error: 'bg-rose-600 text-white',
+          warning: 'bg-amber-500 text-white'
+        };
+        el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all duration-300 ${colors[type] || colors.success}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-1');
+          setTimeout(() => el.remove(), 300);
+        }, 3000);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      function setupPWA() {
+        try {
+          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#059669"/><path d="M96 48H32c-4.4 0-8 3.6-8 8v36c0 4.4 3.6 8 8 8h64c4.4 0 8-3.6 8-8V56c0-4.4-3.6-8-8-8z" fill="none" stroke="#fff" stroke-width="6"/><path d="M40 48V40c0-6.6 5.4-12 12-12h24c6.6 0 12 5.4 12 12v8" fill="none" stroke="#fff" stroke-width="6"/><circle cx="64" cy="74" r="6" fill="#fff"/></svg>`;
+          const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+          const favicon = document.getElementById('appFavicon');
+          const appleIcon = document.getElementById('appleTouchIcon');
+          if (favicon) favicon.href = iconDataUrl;
+          if (appleIcon) appleIcon.href = iconDataUrl;
+
+          const manifest = {
+            name: 'مدير مصاريفي',
+            short_name: 'مصاريفي',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#f4f7f6',
+            theme_color: '#059669',
+            icons: [{ src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml' }]
+          };
+          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+          const manifestEl = document.getElementById('dynamicManifest');
+          if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+
+          window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+          });
+        } catch (err) {
+          console.error('PWA setup error:', err);
+        }
+      }
+
+      function renderKPIs() {
+        const baseIncome = Number(state.baseIncome) || 0;
+        const baseInput = document.getElementById('baseIncomeInput');
+        if (baseInput && document.activeElement !== baseInput) {
+          baseInput.value = baseIncome;
+        }
+
+        const extraIncome = state.transactions
+          .filter(t => t.type === 'income')
+          .reduce((s, t) => s + Number(t.amount), 0);
+
+        const expenses = state.transactions.filter(t => t.type === 'expense');
+        const totalExpenses = expenses.reduce((s, t) => s + Number(t.amount), 0);
+
+        const cashTotal = expenses
+          .filter(t => t.method === 'سحب صراف (كاش)')
+          .reduce((s, t) => s + Number(t.amount), 0);
+        const cashPct = totalExpenses > 0 ? Math.round((cashTotal / totalExpenses) * 100) : 0;
+
+        const remaining = (baseIncome + extraIncome) - totalExpenses;
+
+        document.getElementById('extraIncomeNote').textContent =
+          extraIncome > 0 ? `+ دخل إضافي: ${formatSAR(extraIncome)} ر.س` : 'عدّل الرقم مباشرة أو أضف دخل إضافي';
+        document.getElementById('totalExpensesVal').textContent = formatSAR(totalExpenses);
+        document.getElementById('expenseCountNote').textContent = `${expenses.length} عملية مصروف مسجلة`;
+        document.getElementById('cashWithdrawalsVal').textContent = formatSAR(cashTotal);
+        document.getElementById('cashPercentNote').textContent = `${cashPct}% من إجمالي المصاريف`;
+        document.getElementById('remainingBalanceVal').textContent = formatSAR(remaining);
+
+        const remCard = document.getElementById('remainingCard');
+        const remValWrap = document.getElementById('remainingValWrap');
+        const remStatus = document.getElementById('remainingStatusNote');
+        const remIcon = document.getElementById('remainingIconWrap');
+
+        if (remaining < 0) {
+          remCard.className = 'bg-white rounded-2xl p-5 card-shadow border border-rose-200 transition-colors';
+          remValWrap.className = 'text-2xl font-extrabold text-rose-700';
+          remStatus.className = 'text-[11px] text-rose-600 font-semibold mt-2';
+          remStatus.textContent = 'تجاوزت الميزانية المتاحة!';
+          remIcon.className = 'w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center';
+        } else {
+          remCard.className = 'bg-white rounded-2xl p-5 card-shadow border border-emerald-200 transition-colors';
+          remValWrap.className = 'text-2xl font-extrabold text-emerald-700';
+          remStatus.className = 'text-[11px] text-emerald-600 font-semibold mt-2';
+          remStatus.textContent = 'الوضع المالي مستقر';
+          remIcon.className = 'w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center';
+        }
+      }
+
+      function renderAll() {
+        renderKPIs();
+        renderChart();
+        renderCategoryBudgets();
+        renderDebts();
+        renderTransactions();
+      }
 
       function loadState() {
         try {
@@ -666,98 +808,84 @@
           console.error('Error saving state:', err);
           showToast('تعذّر الحفظ المحلي في المتصفح', 'error');
         }
+        scheduleCloudPush();
       }
 
-      function formatSAR(num) {
-        const n = Number(num) || 0;
-        return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
-      }
+      // Cloud Sync via Google Sheets Apps Script
+      let syncUrl = (localStorage.getItem(SYNC_URL_KEY) || '').trim();
+      let pushTimer = null;
 
-      function showToast(message, type = 'success') {
-        const container = document.getElementById('toastContainer');
-        const el = document.createElement('div');
-        const colorCls =
-          type === 'error' ? 'bg-rose-600 text-white' :
-          type === 'warning' ? 'bg-amber-500 text-white' :
-          'bg-slate-900 text-white';
-        el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg transition-all duration-300 ${colorCls}`;
-        el.textContent = message;
-        container.appendChild(el);
-        setTimeout(() => {
-          el.classList.add('opacity-0', 'translate-y-2');
-          setTimeout(() => el.remove(), 300);
-        }, 2800);
-      }
-
-      function openModal(id) {
-        document.getElementById(id).classList.remove('hidden');
-      }
-
-      function closeModal(id) {
-        document.getElementById(id).classList.add('hidden');
-      }
-
-      // Render everything
-      function renderAll() {
-        renderKPIs();
-        renderChart();
-        renderCategoryBudgets();
-        renderDebts();
-        renderTransactions();
-      }
-
-      function renderKPIs() {
-        const extraIncome = state.transactions
-          .filter(t => t.type === 'income')
-          .reduce((sum, t) => sum + Number(t.amount), 0);
-
-        const totalIncome = Number(state.baseIncome || 0) + extraIncome;
-
-        const expenses = state.transactions.filter(t => t.type === 'expense');
-        const totalExpenses = expenses.reduce((sum, t) => sum + Number(t.amount), 0);
-
-        const cashTotal = expenses
-          .filter(t => t.method === 'سحب صراف (كاش)')
-          .reduce((sum, t) => sum + Number(t.amount), 0);
-
-        const remaining = totalIncome - totalExpenses;
-
-        const baseInput = document.getElementById('baseIncomeInput');
-        if (document.activeElement !== baseInput) {
-          baseInput.value = state.baseIncome;
-        }
-
-        document.getElementById('extraIncomeNote').textContent =
-          extraIncome > 0
-            ? `يشمل +${formatSAR(extraIncome)} ر.س دخل إضافي (الإجمالي: ${formatSAR(totalIncome)})`
-            : 'عدّل الرقم مباشرة أو أضف دخل إضافي';
-
-        document.getElementById('totalExpensesVal').textContent = formatSAR(totalExpenses);
-        document.getElementById('expenseCountNote').textContent = `${expenses.length} عملية مصروف مسجلة`;
-
-        document.getElementById('cashWithdrawalsVal').textContent = formatSAR(cashTotal);
-        const cashPct = totalExpenses > 0 ? Math.round((cashTotal / totalExpenses) * 100) : 0;
-        document.getElementById('cashPercentNote').textContent = `${cashPct}% من إجمالي المصاريف`;
-
-        document.getElementById('remainingBalanceVal').textContent = formatSAR(remaining);
-
-        const remCard = document.getElementById('remainingCard');
-        const remValWrap = document.getElementById('remainingValWrap');
-        const remIconWrap = document.getElementById('remainingIconWrap');
-        const remNote = document.getElementById('remainingStatusNote');
-
-        if (remaining < 0) {
-          remCard.className = 'bg-rose-50/60 rounded-2xl p-5 card-shadow border border-rose-300 transition-colors';
-          remValWrap.className = 'text-2xl font-extrabold text-rose-700';
-          remIconWrap.className = 'w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center';
-          remNote.className = 'text-[11px] text-rose-600 font-bold mt-2';
-          remNote.textContent = 'تنبيه: تجاوزت دخلك الشهري!';
+      function updateSyncUI(statusMsg) {
+        const labelEl = document.getElementById('syncBtnLabel');
+        const statusEl = document.getElementById('syncStatusText');
+        if (syncUrl) {
+          if (labelEl) labelEl.textContent = 'متصل • مزامنة';
+          if (statusEl) statusEl.textContent = statusMsg || 'الحالة: مرتبط بالسحابة (يتحدث تلقائياً)';
         } else {
-          remCard.className = 'bg-white rounded-2xl p-5 card-shadow border border-emerald-200 transition-colors';
-          remValWrap.className = 'text-2xl font-extrabold text-emerald-700';
-          remIconWrap.className = 'w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center';
-          remNote.className = 'text-[11px] text-emerald-600 font-semibold mt-2';
-          remNote.textContent = remaining === 0 ? 'وصلت لحد الدخل بالكامل' : 'الوضع المالي مستقر';
+          if (labelEl) labelEl.textContent = 'مزامنة سحابية';
+          if (statusEl) statusEl.textContent = statusMsg || 'الحالة: غير مرتبط حالياً (التخزين محلي فقط)';
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (!syncUrl) return;
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => {
+          pushToCloud(false);
+        }, 1200);
+      }
+
+      async function pushToCloud(showMessage = true) {
+        if (!syncUrl) return;
+        const icon = document.getElementById('syncBtnIcon');
+        if (icon) icon.classList.add('animate-spin');
+        try {
+          await fetch(syncUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(state)
+          });
+          updateSyncUI('الحالة: تم رفع آخر التحديثات للسحابة ✓');
+          if (showMessage) showToast('تم رفع بيانات هذا الجهاز للسحابة بنجاح');
+        } catch (err) {
+          console.error('Cloud push error:', err);
+          updateSyncUI('الحالة: تعذّر الرفع (تحقق من الاتصال بالإنترنت)');
+          if (showMessage) showToast('تعذّر الاتصال برابط المزامنة', 'error');
+        } finally {
+          if (icon) icon.classList.remove('animate-spin');
+        }
+      }
+
+      async function pullFromCloud(showMessage = true) {
+        if (!syncUrl) return;
+        const icon = document.getElementById('syncBtnIcon');
+        if (icon) icon.classList.add('animate-spin');
+        try {
+          const res = await fetch(syncUrl + (syncUrl.includes('?') ? '&' : '?') + 't=' + Date.now());
+          const data = await res.json();
+          if (data && typeof data === 'object' && Array.isArray(data.transactions)) {
+            const def = createDefaultState();
+            state = {
+              baseIncome: typeof data.baseIncome === 'number' ? data.baseIncome : def.baseIncome,
+              transactions: Array.isArray(data.transactions) ? data.transactions : [],
+              debts: Array.isArray(data.debts) ? data.debts : [],
+              budgetLimits: Object.assign({}, def.budgetLimits, data.budgetLimits || {})
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderAll();
+            updateSyncUI('الحالة: تمت المزامنة وجلب آخر البيانات ✓');
+            if (showMessage) showToast('تم تحديث البيانات من السحابة بنجاح!');
+          } else {
+            updateSyncUI('الحالة: الشيت فارغ حالياً — اضغط «رفع بيانات هذا الجهاز»');
+            if (showMessage) showToast('الشيت فارغ، اضغط «رفع بيانات هذا الجهاز» لأول مرة', 'warning');
+          }
+        } catch (err) {
+          console.error('Cloud pull error:', err);
+          updateSyncUI('الحالة: تعذّر جلب البيانات (تأكد من الرابط وصلاحية Anyone)');
+          if (showMessage) showToast('تعذّر جلب البيانات من السحابة', 'error');
+        } finally {
+          if (icon) icon.classList.remove('animate-spin');
         }
       }
 
@@ -1192,6 +1320,48 @@
       document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
       document.getElementById('backupJsonBtn').addEventListener('click', backupJSON);
       document.getElementById('restoreJsonInput').addEventListener('change', restoreJSON);
+
+      document.getElementById('openSyncBtn').addEventListener('click', () => {
+        document.getElementById('syncUrlInput').value = syncUrl;
+        updateSyncUI();
+        openModal('syncModal');
+      });
+
+      document.getElementById('saveSyncUrlBtn').addEventListener('click', async () => {
+        const val = document.getElementById('syncUrlInput').value.trim();
+        if (!val || !val.startsWith('https://script.google.com/')) {
+          showToast('الرجاء إدخال رابط Apps Script صحيح', 'error');
+          return;
+        }
+        syncUrl = val;
+        localStorage.setItem(SYNC_URL_KEY, syncUrl);
+        updateSyncUI('الحالة: جاري الاتصال والمزامنة...');
+        await pullFromCloud(true);
+      });
+
+      document.getElementById('syncNowBtn').addEventListener('click', () => {
+        if (!syncUrl) {
+          showToast('احفظ رابط المزامنة أولاً', 'warning');
+          return;
+        }
+        pullFromCloud(true);
+      });
+
+      document.getElementById('pushSyncBtn').addEventListener('click', () => {
+        if (!syncUrl) {
+          showToast('احفظ رابط المزامنة أولاً', 'warning');
+          return;
+        }
+        pushToCloud(true);
+      });
+
+      document.getElementById('disconnectSyncBtn').addEventListener('click', () => {
+        syncUrl = '';
+        localStorage.removeItem(SYNC_URL_KEY);
+        document.getElementById('syncUrlInput').value = '';
+        updateSyncUI();
+        showToast('تم إلغاء الربط السحابي والعودة للحفظ المحلي فقط');
+      });
       document.getElementById('txSearchInput').addEventListener('input', (e) => {
         currentSearch = e.target.value || '';
         renderTransactions();
@@ -1343,7 +1513,11 @@
       // Initial render
       window.addEventListener('DOMContentLoaded', () => {
         setupPWA();
+        updateSyncUI();
         renderAll();
+        if (syncUrl) {
+          pullFromCloud(false);
+        }
       });
     })();
   </script>
